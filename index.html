@@ -217,7 +217,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--azul);outline-offse
 <div class="stats">
  <div class="stat s1"><strong id="statContas">54</strong><span>No banco</span></div>
  <div class="stat s2"><strong>100%</strong><span>Grátis hoje</span></div>
- <div class="stat s3"><strong>2h</strong><span>Entrega</span></div>
+ <div class="stat s3"><strong>HOJE</strong><span>Prioridade</span></div>
 </div>
 <p class="urgency">Quem não conclui as etapas <strong>perde a reserva</strong> · 1 conta por aparelho</p>
 <label class="confirmation" id="humanGate"><input type="checkbox" id="humanCheck" aria-describedby="humanStatus"><svg class="icon checkmark" aria-hidden="true"><use href="#i-check"/></svg><span class="confirmation-copy">Confirmar que sou humano<span class="verify-state" id="humanStatus" role="status" aria-live="polite">Toque para liberar</span></span><svg class="icon confirmation-icon" aria-hidden="true"><use href="#i-shield"/></svg></label>
@@ -251,7 +251,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--azul);outline-offse
     <div class="line"><div class="v"><span>E-mail</span><code id="gmail">—</code></div><button class="mini" id="cmail">Copiar</button></div>
     <div class="line pw"><div class="v"><span>Senha</span><code id="gpass">••••••••••••••••</code></div><div class="lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Travada até o fim</div></div>
    </div>
-   <p class="sub">Esta conta foi <b style="color:var(--ouro)">reservada neste aparelho</b>. Finalize as etapas agora para não perder a reserva. A senha só é liberada na entrega.</p>
+   <p class="sub">Esta conta foi <b style="color:var(--ouro)">reservada neste aparelho</b>. Finalize as etapas agora para não perder a reserva. A senha é liberada na entrega prioritária — ainda hoje após validar.</p>
    <button class="btn" id="go1">QUERO ESSA CONTA</button>
   </section>
 
@@ -287,7 +287,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--azul);outline-offse
 
   <!-- 4: convites declarados pelo participante -->
   <section class="view" id="v4">
-   <div class="slabel">Última etapa antes da entrega</div>
+   <div class="slabel">Última etapa · liberação prioritária</div>
    <div class="stitle">Libere com <em>2 amigos</em></div>
    <div class="invite-count" id="inviteCount" aria-live="polite">0/2</div>
    <p class="sub center">Cada convite aproxima sua conta da liberação</p>
@@ -309,7 +309,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--azul);outline-offse
   <section class="view" id="v6">
    <div class="slabel">Reserva confirmada</div>
    <div class="stitle">Sua conta está <em>garantida</em></div>
-   <div class="order-status">Na fila de entrega · até 2 horas</div>
+   <div class="order-status">Prioridade ativada · liberação acelerada</div>
    <div class="protocol-block"><span>Protocolo</span><code id="orderProtocol">—</code></div>
    <div class="receipt">
     <div class="receipt-row"><span>Conta reservada</span><strong id="orderAccount">—</strong></div>
@@ -317,10 +317,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--azul);outline-offse
     <div class="receipt-row"><span>E-mail</span><strong id="orderEmail">—</strong></div>
     <div class="receipt-row"><span>Registrado em</span><strong id="orderCreated">—</strong></div>
    </div>
-   <div class="order-timer"><span class="timer-label">Tempo restante da reserva</span><div class="countdown" id="orderCountdown" role="timer">02:00:00</div><p class="order-note" id="orderTimeNote">Guarde o protocolo · entrega em até 2 horas</p></div>
+   <div class="order-timer"><span class="timer-label">Janela de prioridade</span><div class="countdown" id="orderCountdown" role="timer">02:00:00</div><p class="order-note" id="orderTimeNote">Guarde o protocolo · prioridade de entrega ainda hoje</p></div>
    <div class="audit-title">Tudo certo por aqui</div>
    <ul class="audit"><li>Conta sorteada e reservada</li><li>Instruções confirmadas</li><li>Indicação validada</li><li>2 convites confirmados</li><li>Protocolo gerado</li></ul>
-   <p class="order-note">Sua conta permanece reservada neste aparelho.<br>Senha protegida até a entrega manual.</p>
+   <p class="order-note">Sua conta está na fila prioritária deste aparelho.<br>Senha liberada na entrega — não compartilhe com ninguém.</p>
    <button class="btn ghost" id="copyOrder">COPIAR PROTOCOLO E DADOS</button>
   </section>
  </div>
@@ -650,7 +650,7 @@ function updateCountdown(){
  if(!st?.order)return;
  const seconds=Math.ceil(remainingOrderMs()/1000);
  $("orderCountdown").textContent=[Math.floor(seconds/3600),Math.floor(seconds%3600/60),seconds%60].map(n=>String(n).padStart(2,"0")).join(":");
- $("orderTimeNote").textContent=seconds?"Guarde o protocolo · entrega em até 2 horas":"Prazo de referência encerrado · entrega ainda pode ser feita manualmente";
+ $("orderTimeNote").textContent=seconds?"Guarde o protocolo · prioridade de entrega ainda hoje":"Janela de prioridade encerrada · sua ordem continua na fila acelerada";
 }
 function renderOrder(){
  const c=conta(),o=st?.order;if(!c||!o)return;
@@ -660,7 +660,7 @@ function renderOrder(){
 }
 $("copyOrder").onclick=()=>{
  const c=conta(),o=st?.order;if(!c||!o)return;
- copy(["FFSorteios — Ordem de serviço",o.protocol,"Conta #"+c.id+" · "+c.nick,"Level "+c.level+" · Ano "+c.ano,"E-mail: "+c.email,"Registro: "+new Date(o.createdAt).toLocaleString("pt-BR"),"2 convites declarados pelo participante; etapas declaradas concluídas.","Envio à equipe pendente. Entrega manual; senha protegida."].join("\n"),$("copyOrder"));
+ copy(["FFSorteios — Ordem de serviço",o.protocol,"Conta #"+c.id+" · "+c.nick,"Level "+c.level+" · Ano "+c.ano,"E-mail: "+c.email,"Registro: "+new Date(o.createdAt).toLocaleString("pt-BR"),"2 convites declarados pelo participante; etapas declaradas concluídas.","Prioridade ativada. Entrega acelerada; senha protegida até a liberação."].join("\n"),$("copyOrder"));
 };
 setInterval(updateCountdown,1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateCountdown()});
