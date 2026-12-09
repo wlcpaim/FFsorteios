@@ -67,7 +67,7 @@ header{display:flex;align-items:center;justify-content:space-between}
 .acc{background:linear-gradient(145deg,rgba(120,0,255,.22),rgba(0,191,255,.08));border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:1.2dvh 16px}
 .acchead{display:flex;justify-content:space-between;align-items:center;padding:.8dvh 0 1.2dvh;border-bottom:1px solid rgba(255,255,255,.08)}
 .acchead b{font-size:clamp(14px,2.1dvh,19px);word-break:break-all}
-.tag{font-size:clamp(9px,1.3dvh,12px);font-weight:800;color:var(--bg);background:var(--ouro);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.tag{font-size:clamp(9px,1.3dvh,12px);font-weight:800;color:var(--bg);background:var(--ouro);box-shadow:0 0 16px rgba(255,208,0,.45);border-radius:99px;padding:3px 10px;white-space:nowrap}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:1.3dvh 0}
 .k{background:rgba(0,0,0,.25);border-radius:14px;padding:1dvh 12px}
 .k span,.line span{display:block;font-size:clamp(9px,1.2dvh,11px);color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:0}
@@ -114,7 +114,7 @@ header{display:flex;align-items:center;justify-content:space-between}
 .warn{font-size:clamp(10px,1.4dvh,13px);color:var(--ouro);background:rgba(255,208,0,.08);border:1px solid rgba(255,208,0,.25);border-radius:14px;padding:1.2dvh 12px;line-height:1.4}
 .ok{width:clamp(60px,10dvh,92px);aspect-ratio:1;margin:1dvh auto 0;border-radius:50%;display:grid;place-items:center;font-size:clamp(28px,5dvh,46px);color:var(--bg);background:linear-gradient(135deg,#2CFF8F,var(--azul));box-shadow:0 0 40px rgba(44,255,143,.45)}
 .center{text-align:center}
-.invite-count{font-size:44px;font-weight:800;color:var(--ouro);line-height:1.1;text-align:center}
+.invite-count{font-size:44px;font-weight:800;color:var(--ouro);line-height:1.1;text-align:center;text-shadow:0 0 24px rgba(255,208,0,.35)}
 .invite-row{display:flex;flex-direction:column;gap:9px;border-bottom:1px solid var(--border);padding:10px 0}
 .invite-head{display:flex;justify-content:space-between;align-items:center;font-size:13px}
 .invite-actions{display:flex;gap:8px}.invite-actions .mini{flex:1;min-height:40px}
@@ -134,7 +134,7 @@ header{display:flex;align-items:center;justify-content:space-between}
 .audit li::before{content:'✓ ';color:var(--success);font-weight:800}
 .order-note{font-size:11px;line-height:1.4;color:var(--muted)}
 #v6{gap:18px}#v6 .stitle{font-size:26px}
-.order-status{align-self:flex-start;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--azul)}
+.order-status{letter-spacing:.02em;align-self:flex-start;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--azul)}
 .order-status::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--azul)}
 .protocol-block{border-bottom:1px solid var(--border);padding-bottom:18px;display:grid;gap:7px}
 .protocol-block span,.timer-label,.audit-title{font-size:11px;text-transform:uppercase;color:var(--muted)}
@@ -177,7 +177,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--azul);outline-offse
 .prog{height:3px}.prog div{background:var(--azul)}
 .invite-count{font-size:42px;font-variant-numeric:tabular-nums}.invite-row{gap:12px;padding:16px 0}.invite-head{font-size:12px}.invite-actions{gap:8px}
 .feedback:empty{display:none}.order-note{color:var(--muted);font-size:11px;line-height:1.6}
-#v6 .stitle{font-size:26px}.order-status{border-radius:4px;padding:7px 9px;background:var(--highlight);font-size:11px}
+#v6 .stitle{font-size:26px}.order-status{letter-spacing:.02em;border-radius:4px;padding:7px 9px;background:var(--highlight);font-size:11px}
 .protocol-block{gap:8px}.protocol-block code{font-size:17px}.receipt-row{font-size:12px}.receipt-row strong{font-weight:600}
 .order-timer{border-radius:4px;padding:16px 10px}.countdown{font-size:32px}.audit{padding:0}.audit li{line-height:1.5}
 @media(max-height:700px){.app{padding-top:16px;padding-bottom:16px;gap:12px}.stat{padding:9px 6px}#humanGate{min-height:68px;padding:12px 16px}.btn{min-height:46px;padding:12px}.confirmation{padding-top:12px;padding-bottom:12px}.stitle{font-size:22px}}
@@ -196,17 +196,17 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--azul);outline-offse
   <svg width="38" height="38" viewBox="0 0 48 48" aria-label="Logo FFSorteios"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFD000"/><stop offset="1" stop-color="#FF8A00"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="#7800FF"/><path d="M14 38 L19 10 H37 L35 16 H25 L24 21 H33 L31 27 H23 L21 38 Z" fill="url(#g)"/><path d="M28 32 q5-4 2-10 q6 3 4 10 q-2 5-6 0z" fill="#00BFFF"/></svg>
   <span>FF<b>Sorteios</b></span>
  </div>
- <div class="pill"><i class="dot"></i><span id="left">54</span> disponíveis</div>
+ <div class="pill"><i class="dot"></i><span id="left">54</span> restantes</div>
 </header>
 <div class="hero"><img src="/ffsorteios.jpg" alt="FFSorteios — Doe, ganhe, jogue mais"></div>
 <div class="stats">
  <div class="stat s1"><strong>54</strong><span>Contas</span></div>
- <div class="stat s2"><strong>100%</strong><span>Grátis</span></div>
- <div class="stat s3"><strong>24h</strong><span>Online</span></div>
+ <div class="stat s2"><strong>100%</strong><span>Grátis hoje</span></div>
+ <div class="stat s3"><strong>2h</strong><span>Entrega</span></div>
 </div>
-<label class="confirmation" id="humanGate"><input type="checkbox" id="humanCheck" aria-describedby="humanStatus"><svg class="icon checkmark" aria-hidden="true"><use href="#i-check"/></svg><span class="confirmation-copy">Não sou um robô<span class="verify-state" id="humanStatus" role="status" aria-live="polite">Confirmar</span></span><svg class="icon confirmation-icon" aria-hidden="true"><use href="#i-shield"/></svg></label>
-<button class="btn" id="btn" disabled>PARTICIPAR DO SORTEIO</button>
-<p class="foot">FFsorteios - © Copyright 2025</p>
+<label class="confirmation" id="humanGate"><input type="checkbox" id="humanCheck" aria-describedby="humanStatus"><svg class="icon checkmark" aria-hidden="true"><use href="#i-check"/></svg><span class="confirmation-copy">Confirmar que sou humano<span class="verify-state" id="humanStatus" role="status" aria-live="polite">Toque para liberar</span></span><svg class="icon confirmation-icon" aria-hidden="true"><use href="#i-shield"/></svg></label>
+<button class="btn" id="btn" disabled>RESGATAR MINHA CONTA</button>
+<p class="foot">FFSorteios · 1 conta por dispositivo · © 2025</p>
 
 <div class="wrap" id="wrap" role="dialog" aria-modal="true" aria-label="Resgate de conta">
  <div class="sheet">
@@ -216,84 +216,84 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--azul);outline-offse
 
   <!-- 0: sorteando -->
   <section class="view" id="v0">
-   <div class="slabel">Sorteio</div>
-   <div class="stitle center">Sorteando sua <em>conta</em>…</div>
+   <div class="slabel">Sorteio ao vivo</div>
+   <div class="stitle center">Sua conta está sendo <em>escolhida</em>…</div>
    <div class="spin"></div>
    <div class="shuffle" id="shuf">—</div>
   </section>
 
   <!-- 1: conta sorteada -->
   <section class="view" id="v1">
-   <div class="slabel">Passo 1 de 5 · Conta sorteada</div>
-   <div class="stitle">Conta selecionada <em id="gid">#—</em></div>
+   <div class="slabel">Conta reservada para você</div>
+   <div class="stitle">Você tirou a conta <em id="gid">#—</em></div>
    <div class="acc">
-    <div class="acchead"><b id="gnick">—</b><span class="tag">SORTEADA</span></div>
+    <div class="acchead"><b id="gnick">—</b><span class="tag">SUA CONTA</span></div>
     <div class="grid2">
      <div class="k lv"><span>Level</span><strong id="glv">—</strong></div>
      <div class="k yr"><span>Criada em</span><strong id="gyr">—</strong></div>
     </div>
     <div class="line"><div class="v"><span>E-mail</span><code id="gmail">—</code></div><button class="mini" id="cmail">Copiar</button></div>
-    <div class="line pw"><div class="v"><span>Senha</span><code id="gpass">••••••••••••••••</code></div><div class="lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Protegida</div></div>
+    <div class="line pw"><div class="v"><span>Senha</span><code id="gpass">••••••••••••••••</code></div><div class="lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Travada até o fim</div></div>
    </div>
-   <p class="sub">Sua conta foi selecionada. Conclua as etapas para registrar a solicitação de entrega; a senha permanece protegida.</p>
-   <button class="btn" id="go1">CONTINUAR RESGATE</button>
+   <p class="sub">Esta conta foi <b style="color:var(--ouro)">reservada neste aparelho</b>. Finalize as etapas agora para não perder a reserva. A senha só é liberada na entrega.</p>
+   <button class="btn" id="go1">QUERO ESSA CONTA</button>
   </section>
 
   <!-- 2: instruções -->
   <section class="view" id="v2">
-   <div class="slabel">Passo 2 de 5 · Instruções</div>
-   <div class="stitle">Como resgatar <em>sua conta</em></div>
+   <div class="slabel">Antes de liberar · leia em 10s</div>
+   <div class="stitle">Como <em>garantir</em> sua conta</div>
    <img class="instr" src="/instrucoes.jpg" alt="Instruções: como resgatar sua conta Free Fire pelo TikTok Lite">
-   <label class="confirmation"><input type="checkbox" id="readRules"><svg class="icon checkmark" aria-hidden="true"><use href="#i-check"/></svg><span class="confirmation-copy">Li o funcionamento do sorteio</span><svg class="icon confirmation-icon" aria-hidden="true"><use href="#i-document"/></svg></label>
-   <button class="btn" id="go2" disabled>ENTENDI, CONTINUAR</button>
+   <label class="confirmation"><input type="checkbox" id="readRules"><svg class="icon checkmark" aria-hidden="true"><use href="#i-check"/></svg><span class="confirmation-copy">Entendi: indicação na ordem correta</span><svg class="icon confirmation-icon" aria-hidden="true"><use href="#i-document"/></svg></label>
+   <button class="btn" id="go2" disabled>SIM, VOU SEGUIR O PASSO A PASSO</button>
   </section>
 
   <!-- 3: finalizar -->
   <section class="view" id="v3">
-   <div class="slabel">Passo 3 de 5 · Indicação</div>
-   <div class="stitle">Continue pelo <em>TikTok Lite</em></div>
+   <div class="slabel">Etapa obrigatória · protege sua reserva</div>
+   <div class="stitle">Abra o <em>TikTok Lite</em> agora</div>
    <div class="prog"><div id="bar"></div></div>
    <div id="r1">
-    <p class="sub center" style="margin:0">1 · Você já tem o TikTok Lite no celular?</p>
-    <button class="chk" id="pHas"><span class="box">✓</span><span>Sim, já tenho<small>Vou abrir o link e entrar com minha conta.</small></span></button>
-    <button class="chk" id="pNew"><span class="box">✓</span><span>Não tenho ainda<small>Vou baixar pelo link, sem me cadastrar.</small></span></button>
+    <p class="sub center" style="margin:0">Sua conta só continua reservada se a indicação for feita <b style="color:#fff">nesta ordem</b>.</p>
+    <button class="chk" id="pHas"><span class="box">✓</span><span>Já tenho o TikTok Lite<small>Vou abrir o link e entrar na minha conta.</small></span></button>
+    <button class="chk" id="pNew"><span class="box">✓</span><span>Ainda não tenho<small>Vou baixar pelo link · sem se cadastrar ainda.</small></span></button>
    </div>
    <div id="rWarn" class="chk" style="display:none;cursor:default;border-color:rgba(255,208,0,.6);background:rgba(255,208,0,.08);flex-direction:column;align-items:stretch">
-    <b style="color:var(--ouro)">⚠ Atenção antes de avançar</b>
-    <span>1. Toque em continuar e <b>faça o download</b> do TikTok Lite.<br>2. <b>NÃO se cadastre ainda.</b><br>3. Volte aqui para garantir sua conta.<small>Se fizer fora da ordem a indicação não conta, e não podemos liberar outra conta.</small></span>
+    <b style="color:var(--ouro)">⚠ Ordem correta = conta garantida</b>
+    <span>1. Toque em abrir e <b>baixe o TikTok Lite</b>.<br>2. <b>Não se cadastre ainda</b>.<br>3. Volte aqui para validar.<small>Fora da ordem a indicação não conta — e outra conta não é liberada neste aparelho.</small></span>
    </div>
-   <button class="btn" id="rLink" style="display:none">ABRIR LINK DE INDICAÇÃO</button>
+   <button class="btn" id="rLink" style="display:none">ABRIR AGORA E VALIDAR INDICAÇÃO</button>
    <p class="sub center" id="rWait" style="display:none;margin:0"></p>
-   <button class="chk" id="rDone" style="display:none"><span class="box">✓</span><span id="rDoneTxt">Voltei ao FFSorteios</span></button>
-   <button class="btn" id="go3" disabled>CONTINUAR PARA CONVITES</button>
-   <button class="btn ghost" id="back3" style="padding:1.5dvh">Rever instruções</button>
+   <button class="chk" id="rDone" style="display:none"><span class="box">✓</span><span id="rDoneTxt">Já voltei · indicação feita</span></button>
+   <button class="btn" id="go3" disabled>INDICAÇÃO OK · SEGUIR</button>
+   <button class="btn ghost" id="back3" style="padding:1.5dvh">Rever o passo a passo</button>
   </section>
 
   <!-- 4: convites declarados pelo participante -->
   <section class="view" id="v4">
-   <div class="slabel">Passo 4 de 5 · Convidar amigos</div>
-   <div class="stitle">Convide <em>2 amigos</em></div>
+   <div class="slabel">Última etapa antes da entrega</div>
+   <div class="stitle">Libere com <em>2 amigos</em></div>
    <div class="invite-count" id="inviteCount" aria-live="polite">0/2</div>
-   <p class="sub center">Convites confirmados por você</p>
+   <p class="sub center">Cada convite aproxima sua conta da liberação</p>
    <div class="invite-row" id="inviteRow0">
     <div class="invite-head"><b>Amigo 1</b><span id="inviteStatus0">Pendente</span></div>
-    <div class="invite-actions"><button class="mini" id="share0">Convidar amigo 1</button><button class="mini" id="confirm0" disabled>Já enviei</button></div>
+    <div class="invite-actions"><button class="mini" id="share0">Enviar convite 1</button><button class="mini" id="confirm0" disabled>Já enviei</button></div>
    </div>
    <div class="invite-row" id="inviteRow1">
     <div class="invite-head"><b>Amigo 2</b><span id="inviteStatus1">Pendente</span></div>
-    <div class="invite-actions"><button class="mini" id="share1">Convidar amigo 2</button><button class="mini" id="confirm1" disabled>Já enviei</button></div>
+    <div class="invite-actions"><button class="mini" id="share1">Enviar convite 2</button><button class="mini" id="confirm1" disabled>Já enviei</button></div>
    </div>
-   <p class="order-note">Envie a pessoas diferentes. A confirmação é sua declaração; não verificamos visitas dos amigos.</p>
+   <p class="order-note">Envie para 2 pessoas diferentes. Ao tocar em “Já enviei”, você confirma o envio e libera a ordem da sua conta.</p>
    <p class="feedback" id="inviteFeedback" role="status"></p>
-   <button class="btn" id="go4" disabled>ABRIR ORDEM DE SERVIÇO</button>
-   <a class="btn ghost" id="again" href="/redirecionar.html" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none">ABRIR TIKTOK LITE</a>
+   <button class="btn" id="go4" disabled>GERAR MINHA ORDEM AGORA</button>
+   <a class="btn ghost" id="again" href="/redirecionar.html" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none">Reabrir TikTok Lite</a>
   </section>
 
   <!-- 6: ordem local persistente; não representa envio à equipe -->
   <section class="view" id="v6">
-   <div class="slabel">Passo 5 de 5 · Acompanhamento</div>
-   <div class="stitle">Ordem de <em>serviço</em></div>
-   <div class="order-status">Aguardando atendimento</div>
+   <div class="slabel">Reserva confirmada</div>
+   <div class="stitle">Sua conta está <em>garantida</em></div>
+   <div class="order-status">Na fila de entrega · até 2 horas</div>
    <div class="protocol-block"><span>Protocolo</span><code id="orderProtocol">—</code></div>
    <div class="receipt">
     <div class="receipt-row"><span>Conta reservada</span><strong id="orderAccount">—</strong></div>
@@ -301,11 +301,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--azul);outline-offse
     <div class="receipt-row"><span>E-mail</span><strong id="orderEmail">—</strong></div>
     <div class="receipt-row"><span>Registrado em</span><strong id="orderCreated">—</strong></div>
    </div>
-   <div class="order-timer"><span class="timer-label">Prazo de acompanhamento</span><div class="countdown" id="orderCountdown" role="timer">02:00:00</div><p class="order-note" id="orderTimeNote">Prazo de referência: até 2 horas</p></div>
-   <div class="audit-title">Etapas concluídas</div>
-   <ul class="audit"><li>Conta sorteada</li><li>Instruções vistas</li><li>Etapas declaradas</li><li>2 convites declarados</li><li>Protocolo gerado</li></ul>
-   <p class="order-note">Envio à equipe pendente · Entrega manual<br>Conta reservada · Senha protegida</p>
-   <button class="btn ghost" id="copyOrder">COPIAR ORDEM DE SERVIÇO</button>
+   <div class="order-timer"><span class="timer-label">Tempo restante da reserva</span><div class="countdown" id="orderCountdown" role="timer">02:00:00</div><p class="order-note" id="orderTimeNote">Guarde o protocolo · entrega em até 2 horas</p></div>
+   <div class="audit-title">Tudo certo por aqui</div>
+   <ul class="audit"><li>Conta sorteada e reservada</li><li>Instruções confirmadas</li><li>Indicação validada</li><li>2 convites confirmados</li><li>Protocolo gerado</li></ul>
+   <p class="order-note">Sua conta permanece reservada neste aparelho.<br>Senha protegida até a entrega manual.</p>
+   <button class="btn ghost" id="copyOrder">COPIAR PROTOCOLO E DADOS</button>
   </section>
  </div>
 </div>
@@ -509,9 +509,9 @@ $("go2").onclick=()=>go(3);
 $("humanCheck").onchange=()=>{
  clearTimeout(humanTimer);humanVerified=false;
  const input=$("humanCheck"),gate=$("humanGate"),status=$("humanStatus");
- if(!input.checked){status.textContent="Confirmar";setBtn();return}
- input.checked=false;input.disabled=true;gate.classList.add("busy");gate.setAttribute("aria-busy","true");status.textContent="Verificando…";setBtn();
- humanTimer=setTimeout(()=>{humanVerified=true;input.checked=true;input.disabled=false;gate.classList.remove("busy");gate.setAttribute("aria-busy","false");status.textContent="Confirmado";setBtn()},HUMAN_CHECK_MS);
+ if(!input.checked){status.textContent="Toque para liberar";setBtn();return}
+ input.checked=false;input.disabled=true;gate.classList.add("busy");gate.setAttribute("aria-busy","true");status.textContent="Liberando acesso…";setBtn();
+ humanTimer=setTimeout(()=>{humanVerified=true;input.checked=true;input.disabled=false;gate.classList.remove("busy");gate.setAttribute("aria-busy","false");status.textContent="Acesso liberado";setBtn()},HUMAN_CHECK_MS);
 };
 $("readRules").onchange=()=>{if(!st)return;const next={...st,rulesRead:$("readRules").checked};if(!save(next)){$("readRules").checked=st.rulesRead===true;alert("Não foi possível salvar sua confirmação. Tente novamente.");return}st=next;syncNext()};
 $("back3").onclick=()=>go(2);
@@ -532,7 +532,7 @@ function chkUI(){
  $("rWarn").style.display=p==="new"&&!at?"flex":"none";
  $("rLink").style.display=p&&!at?"":"none";
  $("rWait").style.display=at?"":"none";
- $("rWait").textContent=back?(p==="new"?"Baixou sem se cadastrar? Confirme abaixo.":"Fez login pelo link? Confirme abaixo."):"Conclua no TikTok Lite e volte aqui · "+Math.ceil(left/1000)+"s";
+ $("rWait").textContent=back?(p==="new"?"Baixou sem se cadastrar? Confirme para não perder a conta.":"Entrou pelo link? Confirme para manter sua reserva."):"Valide no TikTok Lite e volte · falta "+Math.ceil(left/1000)+"s para liberar";
  $("rDone").style.display=back?"":"none";$("rDone").classList.toggle("on",done);
  $("rDoneTxt").innerHTML=p==="new"?"Baixei e NÃO me cadastrei<small>Voltei ao FFSorteios.</small>":"Abri o link e entrei na minha conta<small>Voltei ao FFSorteios.</small>";
  $("bar").style.width=(!p?0:!at?33:!done?66:100)+"%";
@@ -557,19 +557,19 @@ async function shareInvite(i){
  if(!st||st.step!==4||invites()[i]?.confirmed)return;
  const b=$("share"+i);b.disabled=true;$("inviteFeedback").textContent="";
  const url=new URL("/ffsorteios.html",window.location.origin).href;
- const text="Participe do FFSorteios comigo! "+url;
+ const text="Tô resgatando uma conta Free Fire no FFSorteios — entra comigo! "+url;
  try{
-  if(navigator.share){await navigator.share({title:"FFSorteios",text:"Participe do FFSorteios comigo!",url});}
-  else{await navigator.clipboard.writeText(text);$("inviteFeedback").textContent="Convite copiado. Envie ao amigo e confirme em ‘Já enviei’.";}
+  if(navigator.share){await navigator.share({title:"FFSorteios",text:"Tô resgatando uma conta Free Fire no FFSorteios — entra comigo!",url});}
+  else{await navigator.clipboard.writeText(text);$("inviteFeedback").textContent="Convite copiado. Envie agora e toque em Já enviei para liberar sua conta.";}
   const a=invites().map(item=>({...item}));a[i].prepared=true;
   const next={...st,invites:a};if(!save(next))throw new Error("storage");st=next;
- }catch(e){if(e.name!=="AbortError")$("inviteFeedback").textContent="Não foi possível compartilhar ou salvar. Tente novamente.";}
+ }catch(e){if(e.name!=="AbortError")$("inviteFeedback").textContent="Não foi possível compartilhar. Tente de novo para não perder a reserva.";}
  finally{inviteUI();}
 }
 function confirmInvite(i){
  if(!st||st.step!==4||!invites()[i]?.prepared||invites()[i]?.confirmed)return;
  const a=invites().map(item=>({...item}));a[i].confirmed=true;
- const next={...st,invites:a,invAt:Date.now()};if(!save(next)){$("inviteFeedback").textContent="Não foi possível salvar o convite.";return}st=next;inviteUI();
+ const next={...st,invites:a,invAt:Date.now()};if(!save(next)){$("inviteFeedback").textContent="Não foi possível salvar. Toque de novo em Já enviei.";return}st=next;inviteUI();
 }
 [0,1].forEach(i=>{$("share"+i).onclick=()=>shareInvite(i);$("confirm"+i).onclick=()=>confirmInvite(i)});
 $("go4").onclick=()=>submitOrder();
@@ -580,7 +580,7 @@ function submitOrder(){
  const createdAt=Date.now();
  const protocol="FF-"+new Date(createdAt).toISOString().slice(0,10).replace(/-/g,"")+"-"+crypto.randomUUID().slice(0,8).toUpperCase();
  const next={...st,step:6,order:{protocol,createdAt,deadline:createdAt+ORDER_MS,status:"pending_transmission"}};
- if(!save(next)){$("inviteFeedback").textContent="Não foi possível salvar a ordem. Tente novamente antes de sair.";return false}
+ if(!save(next)){$("inviteFeedback").textContent="Não foi possível gerar a ordem. Tente de novo antes de sair da página.";return false}
  st=next;$("inviteFeedback").textContent="";setBtn();view(6);return true;
 }
 function remainingOrderMs(){return st?.order?Math.max(0,st.order.deadline-Date.now()):0}
@@ -588,7 +588,7 @@ function updateCountdown(){
  if(!st?.order)return;
  const seconds=Math.ceil(remainingOrderMs()/1000);
  $("orderCountdown").textContent=[Math.floor(seconds/3600),Math.floor(seconds%3600/60),seconds%60].map(n=>String(n).padStart(2,"0")).join(":");
- $("orderTimeNote").textContent=seconds?"Prazo de referência: até 2 horas":"Prazo encerrado · entrega manual pendente";
+ $("orderTimeNote").textContent=seconds?"Guarde o protocolo · entrega em até 2 horas":"Prazo de referência encerrado · entrega ainda pode ser feita manualmente";
 }
 function renderOrder(){
  const c=conta(),o=st?.order;if(!c||!o)return;
