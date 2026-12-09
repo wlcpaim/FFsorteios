@@ -208,16 +208,16 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--azul);outline-offse
   <svg width="38" height="38" viewBox="0 0 48 48" aria-label="Logo FFSorteios"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFD000"/><stop offset="1" stop-color="#FF8A00"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="#7800FF"/><path d="M14 38 L19 10 H37 L35 16 H25 L24 21 H33 L31 27 H23 L21 38 Z" fill="url(#g)"/><path d="M28 32 q5-4 2-10 q6 3 4 10 q-2 5-6 0z" fill="#00BFFF"/></svg>
   <span>FF<b>Sorteios</b></span>
  </div>
- <div class="pill"><i class="dot"></i><span id="left">54</span> restantes</div>
+ <div class="pill"><i class="dot"></i><span id="left">—</span> restantes</div>
 </header>
 <div class="live-rail" aria-live="polite">
- <div class="live-toast" id="liveToast"><i class="pulse"></i><div class="live-txt" id="liveTxt">Sistema ao vivo · reservas acontecendo agora</div></div>
+ <div class="live-toast" id="liveToast"><i class="pulse"></i><div class="live-txt" id="liveTxt">Sistema ao vivo · 500 contas · entregas na hora</div></div>
 </div>
 <div class="hero"><img src="/ffsorteios.jpg" alt="FFSorteios — Doe, ganhe, jogue mais"></div>
 <div class="stats">
- <div class="stat s1"><strong id="statContas">54</strong><span>No banco</span></div>
+ <div class="stat s1"><strong id="statContas">—</strong><span>No banco</span></div>
  <div class="stat s2"><strong>100%</strong><span>Grátis hoje</span></div>
- <div class="stat s3"><strong>HOJE</strong><span>Prioridade</span></div>
+ <div class="stat s3"><strong>NA HORA</strong><span>Entrega</span></div>
 </div>
 <p class="urgency">Quem não conclui as etapas <strong>perde a reserva</strong> · 1 conta por aparelho</p>
 <label class="confirmation" id="humanGate"><input type="checkbox" id="humanCheck" aria-describedby="humanStatus"><svg class="icon checkmark" aria-hidden="true"><use href="#i-check"/></svg><span class="confirmation-copy">Confirmar que sou humano<span class="verify-state" id="humanStatus" role="status" aria-live="polite">Toque para liberar</span></span><svg class="icon confirmation-icon" aria-hidden="true"><use href="#i-shield"/></svg></label>
@@ -251,7 +251,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--azul);outline-offse
     <div class="line"><div class="v"><span>E-mail</span><code id="gmail">—</code></div><button class="mini" id="cmail">Copiar</button></div>
     <div class="line pw"><div class="v"><span>Senha</span><code id="gpass">••••••••••••••••</code></div><div class="lock"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Travada até o fim</div></div>
    </div>
-   <p class="sub">Esta conta foi <b style="color:var(--ouro)">reservada neste aparelho</b>. Finalize as etapas agora para não perder a reserva. A senha é liberada na entrega prioritária — ainda hoje após validar.</p>
+   <p class="sub">Esta conta foi <b style="color:var(--ouro)">reservada neste aparelho</b>. Finalize as etapas agora para não perder a reserva. A senha é liberada <b style="color:var(--ouro)">na hora</b> após validar as etapas.</p>
    <button class="btn" id="go1">QUERO ESSA CONTA</button>
   </section>
 
@@ -287,7 +287,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--azul);outline-offse
 
   <!-- 4: convites declarados pelo participante -->
   <section class="view" id="v4">
-   <div class="slabel">Última etapa · liberação prioritária</div>
+   <div class="slabel">Última etapa · entrega na hora</div>
    <div class="stitle">Libere com <em>2 amigos</em></div>
    <div class="invite-count" id="inviteCount" aria-live="polite">0/2</div>
    <p class="sub center">Cada convite aproxima sua conta da liberação</p>
@@ -307,9 +307,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--azul);outline-offse
 
   <!-- 6: ordem local persistente; não representa envio à equipe -->
   <section class="view" id="v6">
-   <div class="slabel">Reserva confirmada</div>
-   <div class="stitle">Sua conta está <em>garantida</em></div>
-   <div class="order-status">Prioridade ativada · liberação acelerada</div>
+   <div class="slabel">Conta validada</div>
+   <div class="stitle">Sua conta sai <em>na hora</em></div>
+   <div class="order-status">Validado · entrega na hora</div>
    <div class="protocol-block"><span>Protocolo</span><code id="orderProtocol">—</code></div>
    <div class="receipt">
     <div class="receipt-row"><span>Conta reservada</span><strong id="orderAccount">—</strong></div>
@@ -317,10 +317,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--azul);outline-offse
     <div class="receipt-row"><span>E-mail</span><strong id="orderEmail">—</strong></div>
     <div class="receipt-row"><span>Registrado em</span><strong id="orderCreated">—</strong></div>
    </div>
-   <div class="order-timer"><span class="timer-label">Janela de prioridade</span><div class="countdown" id="orderCountdown" role="timer">02:00:00</div><p class="order-note" id="orderTimeNote">Guarde o protocolo · prioridade de entrega ainda hoje</p></div>
+   <div class="order-timer"><span class="timer-label">Reserva ativa</span><div class="countdown" id="orderCountdown" role="timer">02:00:00</div><p class="order-note" id="orderTimeNote">Guarde o protocolo · entrega na hora após validação</p></div>
    <div class="audit-title">Tudo certo por aqui</div>
    <ul class="audit"><li>Conta sorteada e reservada</li><li>Instruções confirmadas</li><li>Indicação validada</li><li>2 convites confirmados</li><li>Protocolo gerado</li></ul>
-   <p class="order-note">Sua conta está na fila prioritária deste aparelho.<br>Senha liberada na entrega — não compartilhe com ninguém.</p>
+   <p class="order-note">Sua conta foi validada neste aparelho.<br>Entrega <b style="color:var(--ouro)">na hora</b> · senha liberada na entrega.</p>
    <button class="btn ghost" id="copyOrder">COPIAR PROTOCOLO E DADOS</button>
   </section>
  </div>
@@ -329,60 +329,506 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--azul);outline-offse
 <script>
 /* [id, email, senha, nick, level, ano] */
 const D=[
-[1,"lucas4821@gmail.com","Kp7@Lm92#Qa41Xz!","Pedágios&$kikker",110,2017],
-[2,"marina7315@gmail.com","T8$vNq31!Rb65Wy@","Pegasusalph4",115,2017],
-[3,"pedro9204@gmail.com","Hj4#Xp82@Mk19Ls!","xX•NoobCrush•Xx",108,2017],
-[4,"ana5832@gmail.com","Qw9!Zb43#Nt72Pa@","M4fiaDoP1xel",118,2017],
-[5,"felipe1629@gmail.com","Vr6@Kd81!Lm35Xq#","B1gode$angrento",105,2017],
-[6,"julia8451@gmail.com","Bn2#Ty74@Wp91Hz!","TiozãoDoHS",112,2017],
-[7,"rafael3092@gmail.com","Mx8!Qa52#Jv63Kr@","MeninoN3y•BR",105,2018],
-[8,"camila6173@gmail.com","Lp5@Nr29!Xb84Tz#","L0b0Solitário",98,2018],
-[9,"bruno2948@gmail.com","Zk3#Fw71@Pd95Ym!","K1ller•Do•Morro",109,2018],
-[10,"beatriz7501@gmail.com","Rt9!Hv46#Nc21Qa@","PaiDe4•Rush",102,2018],
-[11,"gabriel4816@gmail.com","Wx7@Mp32!Kz85Jd#","S0ninhoN0HS",95,2018],
-[12,"larissa9320@gmail.com","Qn4#By68@Ls17Vx!","Tr0pa•Do•Gas",107,2018],
-[13,"mateus1568@gmail.com","Jp8!Zd51#Hr29Wq@","VovóTiroCerto",100,2019],
-[14,"isabela7204@gmail.com","Fk2@Nx93!Tv46Lm#","N3y•Na•Mir4",95,2019],
-[15,"thiago3951@gmail.com","Ys6#Qa28@Bp74Kr!","C4beçaDeGelo",103,2019],
-[16,"amanda8642@gmail.com","Dv9!Lm35#Xz81Pt@","Rush¢ão2020",92,2019],
-[17,"gustavo2185@gmail.com","Nk4@Rw72!Jq63Hb#","OlhoDeÁguia7",98,2019],
-[18,"fernanda6037@gmail.com","Pa8#Ty19@Mv52Zx!","DonoDaBooyah",90,2019],
-[19,"diego9514@gmail.com","Hx3!Kb86#Qn41Wd@","PiseiroNoFF",95,2020],
-[20,"bianca4270@gmail.com","Lm7@Vz24!Rp93Ja#","M4toVerde•BR",89,2020],
-[21,"vinicius1836@gmail.com","Ct5#Nq81@Xb47Kw!","Chicote$onoro",97,2020],
-[22,"leticia5928@gmail.com","Wr2!Mp69#Jz35Hd@","F4zOL•NoHS",86,2020],
-[23,"andre7641@gmail.com","Qv8@Yk31!Ln52Ts#","Guri•Do•P1xel",93,2020],
-[24,"carolina3095@gmail.com","Bj6#Xp94@Km27Vz!","Sapequinh4•FF",84,2020],
-[25,"eduardo8417@gmail.com","Nz3!Hr72#Wq58Pa@","BalaPerdida99",88,2021],
-[26,"renata5263@gmail.com","Tk9@Lm41!Xv83Qb#","Zé•Do•Drop",82,2021],
-[27,"marcos1974@gmail.com","Fp5#Yd28@Nr61Wx!","Mir4Tr4vada",91,2021],
-[28,"sabrina6802@gmail.com","Hv7!Qa39#Jp82Mk@","SóHead$hot",78,2021],
-[29,"leonardo4138@gmail.com","Xn4@Bw75!Rt29Zq#","Klk•Do•Inferno",85,2021],
-[30,"patricia9256@gmail.com","Kz8#Mp31@Vh64Ld!","P3gaLeve•BR",80,2021],
-[31,"rodrigo5721@gmail.com","Qp6!Nx83#Yb47Tr@","TioSamu•FF",82,2022],
-[32,"vanessa3086@gmail.com","Jm2@Vz95!Kw41Hb#","R4t0DeEsgoto",76,2022],
-[33,"daniel8149@gmail.com","Rt7#Lp26@Xq53Ny!","NinjaDoBeco",85,2022],
-[34,"monica4630@gmail.com","Bw9!Hd38#Qa71Zk@","C0rvoNegro7",72,2022],
-[35,"alexandre7295@gmail.com","Nv4@Ty82!Mp65Jx#","Brux4DoP1xel",80,2022],
-[36,"gabriela1583@gmail.com","Zq6#Kr29@Wb84Lf!","HS•Sem•Piedade",70,2022],
-[37,"henrique6041@gmail.com","Lp8!Xn53#Vt27Qa@","Menor•Rei•FF",75,2023],
-[38,"tatiane3972@gmail.com","Dm5@Jk91!Ry46Wz#","Tropa$ombria",68,2023],
-[39,"igor8526@gmail.com","Yv3#Nq78@Hb52Lp!","VaiDeGlockk",78,2023],
-[40,"aline2169@gmail.com","Fk7!Wp34#Mz82Xr@","PiseiNoDrop",65,2023],
-[41,"samuel9437@gmail.com","Qx5@Ln81!Tb63Hv#","Só•Booyah",72,2023],
-[42,"priscila5708@gmail.com","Nr9#Yp26@Kz74Wm!","Alph4•Wolf",63,2023],
-[43,"murilo3815@gmail.com","Hv4!Bx92#Jq57Ta@","D3usDaMira",68,2024],
-[44,"debora6291@gmail.com","Mp8@Zk35!Vn71Qx#","X1•Na•Casa",62,2024],
-[45,"caio1743@gmail.com","Wt6#Hr29@Lp83Nv!","Fumaça•Roxa",70,2024],
-[46,"natalia8052@gmail.com","Jx3!Qa74#Mk91By@","P3dágioBR",59,2024],
-[47,"fabio4926@gmail.com","Zn7@Pv42!Xk65Lm#","Kikker$hadow",65,2024],
-[48,"elaine7319@gmail.com","Rb5#Ny83@Wq26Ht!","NoScope•King",58,2024],
-[49,"otavio2684@gmail.com","Km9!Ld31#Xv75Qa@","RushouEMorreu",62,2025],
-[50,"luana9145@gmail.com","Yp4@Tz82!Bn67Wr#","Conta•De•Cria",56,2025],
-[51,"ricardo3572@gmail.com","Qh8#Mx41@Jv93Lp!","FF•Raiz•BR",65,2025],
-[52,"celia6208@gmail.com","Vn5!Kb79#Rt24Wy@","M4chinaDeKill",54,2025],
-[53,"alan1839@gmail.com","Dx7@Pq52!Lm86Hz#","OlhaOPiseiro",60,2025],
-[54,"michele7452@gmail.com","Tw3#Xn91@Kb68Vr!","Último•Round",55,2025]
+[1,"vanessa46571@hotmail.com","nl2edlBD!dz1C5Ja","Pedágios&$kikker",110,2017],
+[2,"gabriela35472@hotmail.com","RnlWmTSHf6pWkLUy","Pegasusalph4",115,2017],
+[3,"tatiane23073@hotmail.com","mWJ6UuVTAIjvFu7W","Ice•Fox•BR",116,2017],
+[4,"camila47524@gmail.com","OZIiBOB#Y6sHrFH2","XxVip•xX",116,2018],
+[5,"fernanda93485@yahoo.com.br","lgotu2iXW7GboIRo","Qu33nOfc",106,2017],
+[6,"monica92016@hotmail.com","!nM!ztVuaP@coUNE","M4fiaBecoBR",109,2017],
+[7,"juliana21337@hotmail.com","q8vH2BzNZV45pFCi","Wolf4King",97,2017],
+[8,"patricia46088@gmail.com","jhDieQj$EJ@Bq8F8","Tiozão&$Crush",113,2019],
+[9,"renan68049@yahoo.com.br","07gmhZRnFyy5r2xJ","Clutch•Morro•FF",98,2017],
+[10,"mateus182810@gmail.com","lEv0@9BZhvWaXH6K","XxBR•Xx",109,2019],
+[11,"juliana353611@hotmail.com","LBhhOhg9!uh$kxii","B3c0kk",116,2019],
+[12,"vanessa165112@gmail.com","1OHAOEHYqM6Ojb6m","FumaçaBROfc",98,2019],
+[13,"gustavo671813@gmail.com","FVKu4MbMnrHontIK","FoxXGlock",111,2018],
+[14,"marcos532514@yahoo.com.br","Ggl2JfaQqHu42boj","Rato&$Glock",117,2018],
+[15,"regina342615@yahoo.com.br","qfNUfTAFnT0tEuw0","Fire•Drop•BR",106,2019],
+[16,"vanessa537116@hotmail.com","nWe8Cz6SNDCdyZQJ","xXPixel99",120,2018],
+[17,"anderson754817@outlook.com","doHwHen3SO3$oXyG","F0xx",106,2019],
+[18,"simone422818@outlook.com","3iQOpM!N0PZLqy1W","•IceReal",95,2019],
+[19,"alan997719@gmail.com","MKA3P744B$8vkK$Q","Light&Legend",113,2018],
+[20,"aline468020@hotmail.com","sdfF8j61yX#ZFsan","Pegasus&$Bullet",102,2019],
+[21,"patricia861121@gmail.com","Fp6r7O4!25u85HFJ","Scope•Beco•FF",100,2019],
+[22,"beatriz568122@hotmail.com","IQOkrtDXtBi10Q71","•Gelo•xX",103,2018],
+[23,"suelen132023@yahoo.com.br","9aTMX1C@CI3@dXRZ","W0lfFF",108,2018],
+[24,"simone144124@yahoo.com.br","dk2r7xgHWPB6PRWJ","M4quinaMiraOficial",99,2019],
+[25,"pedro983725@gmail.com","SCifdFzctEq8oB7G","Bullet0Alpha",97,2018],
+[26,"thiago368326@outlook.com","ndNWYzjFnMpfS2Vi","Tiozão&$Mira",114,2019],
+[27,"juliana272927@yahoo.com.br","U6t3wI973IPFlJ5F","Fogo•Elite•xX",95,2018],
+[28,"felipe632528@hotmail.com","@BTHRJJbykE0@E8@","XxKing7",105,2017],
+[29,"leonardo762529@hotmail.com","NV8S2QT6INGDpyOp","Inf3rn0•Xx",97,2018],
+[30,"rodrigo553030@outlook.com","myLDUwMbqJfgLq@n","PedágioProBR",101,2017],
+[31,"karina658231@hotmail.com","gG9oiZ@jgttMkFp1","Noob•Lobo",110,2018],
+[32,"leonardo956132@yahoo.com.br","54M2NhmABHkuEwju","Rato&$Boss",120,2019],
+[33,"tatiana577133@gmail.com","DKK6jDHz2oCtIsjh","Noob•Morro•7",117,2019],
+[34,"claudia572834@yahoo.com.br","p7MZI!#4kf3PGdlD","xXAim99",114,2019],
+[35,"alexandre165935@hotmail.com","84Jx3@l8S0QPnuQ0","L1ghtzK",113,2017],
+[36,"regina160136@yahoo.com.br","lOGPoZ$a70gyU#4g","KikkerGeloX",116,2018],
+[37,"karina894137@gmail.com","dEuNb0lCo7pt#L$I","Glock1God",99,2018],
+[38,"monique336938@yahoo.com.br","y$riJ1R!IaKM@t59","Sapequinha&$Gas",110,2017],
+[39,"eduardo491239@yahoo.com.br","D0fO8WXt#eq!Qm4m","Shot•Head•7",109,2018],
+[40,"michele352940@gmail.com","8HRYkQWO@eiEKDl3","•Piseiro•Xx",118,2017],
+[41,"karina372541@outlook.com","dfPhLTV3sF0xvwkW","Sh4d0wRank",117,2017],
+[42,"diego480442@yahoo.com.br","G6Gb7Kuj4SM2G6Mz","ÚltimoLight$",110,2019],
+[43,"jefferson688143@outlook.com","LcYJbg#KDTCyGrmf","CriaxShadow",102,2018],
+[44,"suelen697744@hotmail.com","lLP1wzqU!IvG9LRo","Menino&$Aim",109,2017],
+[45,"celia699245@gmail.com","YbHp6VHWVnD8dPCi","Piseiro•Fox•FF",119,2017],
+[46,"thiago329046@gmail.com","eM#omErX6V1t1m@0","•Piseiro99",115,2018],
+[47,"sabrina826447@yahoo.com.br","EUmVThYJyp6lBcgQ","R31•BR",117,2018],
+[48,"regina439448@hotmail.com","DQsaJsqGwodqbTEP","N3yHSzK",101,2017],
+[49,"jonas961949@gmail.com","i85U$n5!CfM6dh9Z","Crush&Alpha",96,2017],
+[50,"karina220450@gmail.com","PsiqJPWL6!3moB35","Sapequinha&$Light",98,2018],
+[51,"jonas255751@outlook.com","2OGVt8ilkl3mVqhQ","FF•Morro•xX",109,2018],
+[52,"silvia184252@outlook.com","NTn!Bt9CnSVoJC2d","•Rush7",106,2019],
+[53,"alexandre606253@outlook.com","SaxsZisdlBW16RuV","B0ssx",95,2017],
+[54,"raquel239154@gmail.com","tugkI42@41IB$oS3","RushStorm2020",119,2019],
+[55,"juliana963355@outlook.com","fCYhaAMBrGLPpa#3","Rush1Light",116,2019],
+[56,"patricia919656@outlook.com","jYf3c6jO2Z1LoZcP","Kikker&$HS",107,2019],
+[57,"larissa815557@gmail.com","F3ZkYNRCQvj$o$yS","Mira•Clutch•7",117,2018],
+[58,"diego519358@hotmail.com","wtjw#75POt4i84MJ","XxStorm•xX",102,2017],
+[59,"beatriz608559@yahoo.com.br","5ehVKjl!X7f5yP8!","Qu33n•BR",106,2019],
+[60,"gabriel926660@hotmail.com","fF44uUVKX0RgQiQm","ReiWolfOficial",98,2018],
+[61,"adriano346361@outlook.com","ksSNYqkNWQql2$Uc","God0Lobo",103,2019],
+[62,"debora896762@hotmail.com","CrtjLm!eRqWtuxv4","Tiozão&$Fenix",100,2017],
+[63,"ricardo827763@outlook.com","5DEN8yV47KW!1uzr","Killer•Morro•xX",116,2019],
+[64,"isabela945264@gmail.com","KkuI5$s3lC5Sd1gY","XxWolf7",106,2019],
+[65,"gabriel714265@hotmail.com","dOmQsreK8r85akcG","F0g02024",102,2018],
+[66,"wagner793466@gmail.com","KEMpgE16io#c$EsL","ZéDropkk",118,2019],
+[67,"jefferson782567@hotmail.com","kUi!!cX8fXVGcTiS","Beco•Legend",106,2017],
+[68,"isabela644768@hotmail.com","fTRw79xri6eLzfzf","Tropa&$Storm",116,2019],
+[69,"daniel159969@hotmail.com","KTgQIpV3Z4XRx##V","Sniper•Fenix•7",112,2018],
+[70,"gabriel805570@hotmail.com","LPnkPLN52v4S5fT3","•Rei•Xx",118,2018],
+[71,"beatriz765571@outlook.com","$uds4eqiEUUXet5V","R31Rank",120,2017],
+[72,"wagner701272@yahoo.com.br","OJFodx#XpHH5BK@z","VovóInferno99",113,2017],
+[73,"karina243873@outlook.com","SiLMuwU$CpzrE#dU","Rush&Fox",109,2017],
+[74,"regina312674@gmail.com","iNY900jqOj57Sqxq","Chicote&$King",106,2018],
+[75,"bianca598275@hotmail.com","uPCSKkGzJqMl!vtv","Beco•Fogo•BR",98,2019],
+[76,"ana233076@gmail.com","HA1d#LM9FZM6jhu4","•Legend99",113,2017],
+[77,"debora335377@outlook.com","OSZqV$nOE7pI5Fsm","M0rr0",109,2017],
+[78,"vanessa361678@outlook.com","Oyu#$7#N#clY!6EB","LoboOfc",114,2018],
+[79,"felipe871079@outlook.com","bn3rHUZUfZgyUKjX","Queen3Wolf",96,2018],
+[80,"gabriela294680@hotmail.com","mYVRUsz$Z!fferQ8","Chicote&$Inferno",119,2019],
+[81,"priscila621881@hotmail.com","YMR!$@M8cVQo1Nd8","Nite•Piseiro•FF",89,2020],
+[82,"suelen887182@hotmail.com","WsFeoyc4O1t0A0!8","XxElite•xX",93,2019],
+[83,"patricia439783@outlook.com","9WOw6RTH9yFJMCMK","Bl4d3•BR",92,2020],
+[84,"caio548084@outlook.com","pWYSsLfKkS4G9BzI","NoScopeGlock",80,2022],
+[85,"vanessa183185@hotmail.com","Dgm0Q8mrau089zKP","God1HS",73,2020],
+[86,"jefferson480486@gmail.com","w1weY#xLebMnQK6#","Menino&$Elite",71,2019],
+[87,"thiago641787@hotmail.com","6GxbRLywZ2$PlZmx","HS•Fogo•7",78,2020],
+[88,"lucas527288@yahoo.com.br","E5IQMbHUEhp7NuZ!","xXGas99",99,2020],
+[89,"tatiane702189@hotmail.com","Cr9t6V18BFk5Ujoh","Ic3X",92,2019],
+[90,"leticia637590@yahoo.com.br","oA@l$5h6q$16h7Nc","RaioGod•",76,2020],
+[91,"suelen219691@gmail.com","2Sihi8eK0xr1VW5W","Raiz1Noob",93,2020],
+[92,"caio294392@hotmail.com","YqCacM72WDF6StJy","Sapequinha&$Ghost",91,2020],
+[93,"cristiane125693@hotmail.com","Aime5gFfZ4DBhr!L","Storm•Bullet•BR",71,2022],
+[94,"ricardo594494@hotmail.com","C0MJhw2#gSWO10tM","xXStorm99",88,2021],
+[95,"ricardo469295@outlook.com","s7h01rXFGAQk5Vly","Cr14BR",94,2022],
+[96,"beatriz408296@hotmail.com","9AQMbByp9FAYEPKW","ReiOfc",91,2019],
+[97,"monica68920@yahoo.com.br","7m8OAVO0fCscH1Lt","PiseiroXElite",81,2021],
+[98,"claudia50261@yahoo.com.br","RG@@6vTvr@xhejga","Tropa&$Head",77,2022],
+[99,"marina45832@yahoo.com.br","Vh9@ca0bcJKc!3wn","Morro•HS•FF",72,2020],
+[100,"wagner51353@outlook.com","IYkVZ6FCMkelZWW8","xXNite•xX",77,2020],
+[101,"gabriel91894@yahoo.com.br","QmfDB8IfjJewOcAs","W0lfRank",70,2020],
+[102,"igor36615@hotmail.com","XQXrk!Sgm3DjRYPd","PegasusIceOfc",99,2019],
+[103,"patricia68296@yahoo.com.br","3xWkLFjkItWtXOUn","Vip1Aim",84,2022],
+[104,"karina68967@outlook.com","nqlx35$0ndlTlPXb","Pegasus&$Noob",100,2021],
+[105,"maicon49778@hotmail.com","WvrIMI#siv3J1M9j","Lobo•Morro•7",94,2019],
+[106,"raquel42039@yahoo.com.br","nrMaYQWQ4Q3rMPz9","XxAlpha•xX",93,2022],
+[107,"samuel577510@yahoo.com.br","FPWJYUozxd7A4Li0","Sn1p3rBR",100,2022],
+[108,"ricardo513911@hotmail.com","2Wj59Z!1eUknFTvf","FumaçaGelo4",90,2021],
+[109,"isabela117212@gmail.com","HC$C5VY7!tSd9nL1","King0Bullet",80,2022],
+[110,"caio611013@outlook.com","6A9S8m45OiMfocRn","Pegasus&$Rush",96,2020],
+[111,"patricia385814@hotmail.com","Q27DZxx3Ydz52XaB","Light•Clutch•FF",99,2020],
+[112,"simone406315@outlook.com","Pz6oH@OXYoST6wMk","xXRei•Xx",88,2019],
+[113,"ricardo600316@gmail.com","xVs$X1rX2x@wv@Kr","L1ght4",80,2019],
+[114,"natalia115717@yahoo.com.br","ryX!#0@14@vkdCLe","TioSniperOficial",89,2019],
+[115,"monique911518@gmail.com","oIUf4B2nFMe5HSl4","Rei4Pro",79,2020],
+[116,"marcos674419@yahoo.com.br","vrAAhSJvPLLI$mr0","Pegasus&$Scope",95,2020],
+[117,"vanessa339620@outlook.com","FY@sI1W5jlZ$JV6@","Wolf•Rei•FF",92,2020],
+[118,"monique686921@gmail.com","YB2B#IPKRq@Rgfm6","XxQueen•Xx",97,2019],
+[119,"karina847922@gmail.com","2zqMuJlUGkVvgYND","Crush7",99,2020],
+[120,"lucas449623@yahoo.com.br","jqC4bbRp2q9jDXln","DropElite99",92,2019],
+[121,"fernanda727024@hotmail.com","sibv4SBt04BlmrpX","Shadow3Round",98,2021],
+[122,"vanessa553725@gmail.com","FKdMA$yYLgE#XoE#","Tiozão&$Beco",80,2020],
+[123,"fabio618526@hotmail.com","X1Uw8jcibHBfhY!K","Vip•Boss•BR",86,2019],
+[124,"gabriel979127@hotmail.com","JkNk$AtPYiN3EhFl","•Ice7",83,2022],
+[125,"aline387728@gmail.com","brbu#SHvVqIpdQ2I","B3c07",84,2019],
+[126,"felipe845729@outlook.com","h#vVuGnoD$afbFf8","NinjaFoxx",92,2019],
+[127,"regina787030@hotmail.com","PF1OIjVp!gwCfZi7","Round0Drop",75,2019],
+[128,"priscila241531@yahoo.com.br","bVzLMF7V#zFta0dD","Menino&$Scope",97,2021],
+[129,"lucas716432@outlook.com","nAE1@hsJlfD0V6km","Pro•Shot•BR",100,2021],
+[130,"renan314133@hotmail.com","LHOYPO5IDjzrntnv","•HS7",72,2019],
+[131,"amanda978034@outlook.com","A5N7HpluMfBPslFT","Inf3rn0Oficial",80,2022],
+[132,"monica384835@gmail.com","Z5Fm7nrpbhCqzZVk","P3gaFogo•BR",91,2021],
+[133,"pedro205636@hotmail.com","4qlQpf7gv3Y#dW2w","Queen•Alpha",99,2019],
+[134,"gabriela558537@yahoo.com.br","teFL#09hlJXr1zFc","Tiozão&$Glock",99,2020],
+[135,"caio923138@outlook.com","XIxdOCdJh8TDumFE","Cria•Aim•xX",85,2022],
+[136,"jefferson736339@outlook.com","wwEOTdTsy#Nw@elh","XxPro•Xx",94,2020],
+[137,"wagner883140@gmail.com","QzqRwPhcssoUjVYm","FFPvP",77,2019],
+[138,"renan898241@outlook.com","wTCwWNLqwaYexOCn","SóFenix2020",74,2020],
+[139,"ricardo668242@outlook.com","vlQ5bHAFiSGnagX4","Gelo&Head",93,2019],
+[140,"felipe720443@outlook.com","Wm9Cu5jeLcOHnjRv","Sapequinha&$Mira",98,2022],
+[141,"debora890944@gmail.com","3v3ugmQAy0HKMEmg","Cria•Mira•BR",87,2019],
+[142,"fabio106245@yahoo.com.br","lL9zmdAvLk8oNY8@","XxKing71",74,2019],
+[143,"carolina707846@yahoo.com.br","Vx5fH47HCIhtmkS0","D4rkx",72,2022],
+[144,"luana956147@yahoo.com.br","8E8MkYe!sp5wvByq","PegasusQueen$",87,2019],
+[145,"renata342248@outlook.com","OilXYPJ6b1o1tsmn","Killer0Ghost",91,2022],
+[146,"simone663349@yahoo.com.br","HX@8ewJZsZeYQEg8","Rato&$Scope",73,2021],
+[147,"aline559350@yahoo.com.br","mDrM4PI1ly4B0@Vh","Rei•Round•BR",80,2021],
+[148,"bruna760951@hotmail.com","dwyzhFe6gUzJV7!Y","•Aim•xX",72,2021],
+[149,"ricardo710252@yahoo.com.br","5w8SSuHlKdXguBCC","V1p7",91,2019],
+[150,"anderson132853@gmail.com","8qwbCGNJ2WS6GB7M","FumaçaGlockx",90,2022],
+[151,"lucas938054@outlook.com","KMn9iRJPJHMytEhZ","LightXLegend",82,2019],
+[152,"felipe584355@outlook.com","1ZXeyRC8T!MvxLm8","Tiozão&$Light",74,2019],
+[153,"murilo246356@hotmail.com","TCN1QVHL7p8gj8y!","HS•Blade•xX",93,2020],
+[154,"michele188557@hotmail.com","rzR06sOxk@QwOha5","xXLight7",86,2021],
+[155,"jefferson359558@yahoo.com.br","lq32Z29XaezVbPyc","R31FF",94,2020],
+[156,"leonardo664159@outlook.com","qnX!NvifML6R3rR@","FumaçaNoobRank",93,2020],
+[157,"pedro474260@hotmail.com","qBc!vpUeWGggncgo","Shot4Mira",100,2022],
+[158,"regina514061@yahoo.com.br","tAbM1mIr1n$pKon#","Sapequinha&$Infern",82,2019],
+[159,"patricia430462@outlook.com","0Luf#A9QEablo#tl","Booyah•Boss•FF",94,2021],
+[160,"patricia848363@outlook.com","H7gmwfLUO2omfbrv","•Fox•Xx",98,2021],
+[161,"alexandre252264@outlook.com","RxoZZ6IX91voqhun","H34d2024",98,2022],
+[162,"carolina722165@outlook.com","dq9@o04fiHObCRm3","BalaQueen",95,2022],
+[163,"bianca189466@gmail.com","u!8#vj@PEQJg!CWZ","Dark4Gas",81,2022],
+[164,"jefferson834167@gmail.com","#5Op#cnZ0ealM$A6","Tropa&$Ghost",84,2022],
+[165,"monique643968@yahoo.com.br","U5omCaRTLVnfv#r0","Head•Round•BR",96,2020],
+[166,"celia453269@yahoo.com.br","yRn1fp56!r#ag39$","xXAlpha•xX",76,2019],
+[167,"gustavo269670@yahoo.com.br","P!X1FJYRL5rr0$MO","Sc0p3BR",92,2020],
+[168,"renata443571@outlook.com","Sqw!PoT91K2bndWs","NoScopeBladekk",90,2020],
+[169,"henrique510572@hotmail.com","hLAeT5nCXE$KgWX1","Wolf•Booyah",78,2020],
+[170,"daniel432773@yahoo.com.br","CVzyL5wjxw$pWf2J","Tiozão&$God",71,2019],
+[171,"lucas641574@yahoo.com.br","tftPgM@TjOCxi!u1","God•Alpha•FF",75,2021],
+[172,"leonardo449575@outlook.com","QULB8boS5EFfPWoX","•Pro7",72,2021],
+[173,"ana946876@outlook.com","$$5@fLyP$kmvaiAB","Alph4kk",93,2021],
+[174,"marcos981077@yahoo.com.br","jtd6QeljgwGjDH0X","SangueLightReal",96,2019],
+[175,"luana293878@gmail.com","ifjT!nLMlK4WYd8u","Inferno0Beco",80,2019],
+[176,"everton583279@hotmail.com","MVbspfaYkNASB0$s","Chicote&$FF",74,2022],
+[177,"eduardo287780@hotmail.com","g7jLiGmz@QTqEmKi","Mira•Pixel•FF",89,2021],
+[178,"cristiane600881@hotmail.com","UO2vaOFC3JUrQ975","xXSniper7",84,2021],
+[179,"andre234382@outlook.com","rzHjjc!dZBeH8tUY","Sh0tX",85,2019],
+[180,"fernanda861383@gmail.com","YU!bEv$r5uws9TfC","GuriScopezK",93,2021],
+[181,"elaine483484@gmail.com","AUX86ffPnJHwWWUj","BulletxFF",72,2021],
+[182,"patricia764985@outlook.com","S@9a!r4vDj$JBtxu","Chicote&$Alpha",82,2020],
+[183,"jonas641086@gmail.com","999Au0cFfqur$fsh","Round•Boss•BR",91,2020],
+[184,"raquel130587@outlook.com","kB589vC0sx$HvR6i","xXAlpha•xX1",86,2022],
+[185,"isabela127188@hotmail.com","!1tmw8e!pl9qa31V","FFOfc",82,2020],
+[186,"rodrigo724689@outlook.com","m2rG9DkK0GyaapaW","SangueKiller•",83,2020],
+[187,"michele693590@gmail.com","t2GH2UJYA09wV9GN","Elite4Fire",95,2021],
+[188,"fernanda295191@hotmail.com","5umB$ZRguXals83l","Rato&$Shot",94,2022],
+[189,"adriano161892@yahoo.com.br","ZKhw#4bzKye$DveU","Fox•Alpha•FF",81,2019],
+[190,"gabriela754493@outlook.com","YZzbilKSSJCy6ZaH","xXElite•Xx",75,2019],
+[191,"maicon218594@outlook.com","Ro$GG4W9FR66d9oH","P1x3lReal",86,2019],
+[192,"patricia617295@yahoo.com.br","TbHFKlZRjw8OTBIx","$CriaRank",95,2020],
+[193,"ricardo496596@outlook.com","ADzFTtnpk#af9VO#","Blade4Gelo",93,2020],
+[194,"anderson55910@yahoo.com.br","Cqg29e!SYw6p6Obb","Rato&$Rei",85,2020],
+[195,"priscila69241@outlook.com","xHEI8RUx#2A1VUZJ","Light•Glock•7",88,2019],
+[196,"mateus54222@hotmail.com","3Wzst8bw1#rO@MGg","XxPixel•xX",88,2020],
+[197,"camila45303@outlook.com","8m5QHUUGSc0pSzwK","R41z7",92,2020],
+[198,"gabriel72434@outlook.com","7svR1ZjkuRDOOLIY","PaiSniper•",85,2022],
+[199,"leandro95355@yahoo.com.br","0vxcqEGkAvYnmi8g","ReixScope",97,2021],
+[200,"isabela53006@hotmail.com","kXNDFK4qqvdeTP87","Pedágios&$Scope",82,2019],
+[201,"everton39007@yahoo.com.br","3NS9Dl4NU0HtMbar","Pro•Rei•7",58,2024],
+[202,"juliana88168@outlook.com","b3LDaVy03YFuXWCH","XxLobo7",84,2022],
+[203,"cristiane54549@outlook.com","I0yixrLo65I@yPct","Gh0stReal",65,2024],
+[204,"henrique541010@hotmail.com","4bDltb#BR1N#V7eQ","Pro•Xx",61,2022],
+[205,"beatriz989911@yahoo.com.br","xyGWbpFX4Fez6mA8","Ghost&Wolf",67,2023],
+[206,"vinicius169112@gmail.com","G9MzUgBoE3PbvJpY","Sapequinha&$Li1",69,2023],
+[207,"tatiana353913@outlook.com","lFu#lRhhTtnq@DOS","Aim•BR•BR",52,2024],
+[208,"otavio686814@hotmail.com","Gf@4L@yxSP7Juit5","XxStorm•xX1",51,2024],
+[209,"monique101115@yahoo.com.br","xcUEPiXy#tKP0Pom","L0b0x",84,2023],
+[210,"andre151216@hotmail.com","n@ymeX@GgUCjbA@k","NinjaDark99",52,2022],
+[211,"jonas704617@gmail.com","IfjMjBmmDXyyFw1n","Piseiro•Round",85,2024],
+[212,"silvia270518@hotmail.com","xZ!Ru4TOPV03PEBW","Rato&$Shot1",79,2024],
+[213,"roberto750519@gmail.com","eKcrMaMCBOcJ$tme","Scope•God•xX",73,2023],
+[214,"fabio509320@hotmail.com","GMlZBjP9w@mMeWkh","XxShot•xX",58,2023],
+[215,"jonas297421@hotmail.com","bWgNfOtP!CtgY5!l","Sc0p32020",72,2023],
+[216,"gustavo650722@gmail.com","8gZHkZ!3qr9z@YzF","GuriBecoX",75,2022],
+[217,"jefferson246723@gmail.com","02USyPSdNvS4s4fD","BR$Rei",77,2023],
+[218,"gabriel284124@gmail.com","FsKbRoN58cQABAH9","Tropa&$Light",73,2022],
+[219,"suelen963125@gmail.com","GvhKzIg7biXIUncL","Legend•Storm•FF",51,2023],
+[220,"mateus616826@yahoo.com.br","lxz!6cfFNQ@YucST","•Cria•xX",74,2024],
+[221,"bruna551927@gmail.com","GXdJCtRYrlWD1Et2","Sh0tRank",69,2022],
+[222,"gustavo438728@hotmail.com","zrNr3suOipxOsdO0","RushBoss2020",78,2024],
+[223,"eduardo274929@hotmail.com","xdIDDDdTk9r!8VxX","Morro1Inferno",67,2022],
+[224,"eduardo470730@gmail.com","0bI0CzAiw4@P6F2Z","B1gode&$Gas",58,2022],
+[225,"cristiane978431@gmail.com","n56fFYfXgyL4YMK7","Scope•Killer•7",70,2023],
+[226,"patricia333032@yahoo.com.br","5l!oxrY0P5dw6z6l","xXBeco99",53,2024],
+[227,"amanda249433@gmail.com","5UkX$uWWfvQtuswg","Alph42020",60,2024],
+[228,"carolina292634@hotmail.com","zaGb6##a#EB8604k","BalaFenixX",78,2023],
+[229,"gabriela440135@gmail.com","xshSeseMQlgn1wuK","Boss•Noob",65,2024],
+[230,"monique690136@gmail.com","lMPVWi2iL8rpJQ0A","Rato&$Dark",85,2022],
+[231,"wagner243637@yahoo.com.br","K2OHTq###xDLyapd","Fire•Glock•BR",56,2024],
+[232,"jonas778338@gmail.com","QSBbzKGiNM!PaoQR","XxVip•Xx",63,2024],
+[233,"eduardo641539@outlook.com","98er9t6Q70hMOcAQ","R41zzK",51,2022],
+[234,"gabriela151040@outlook.com","WvXxoNOeI0l#EV5M","Gel0Aim2024",54,2022],
+[235,"elaine161241@hotmail.com","l4!d9!tyR9NPsmqA","GlockXFenix",61,2022],
+[236,"patricia289742@gmail.com","NflQ7fnNcNAPzyKJ","Pedágios&$Piseiro",74,2024],
+[237,"bianca358043@outlook.com","ob$nASOIsKFvjNR4","Pro•Sniper•7",57,2023],
+[238,"rafael273544@yahoo.com.br","gl2Yw5TNQzk7ql7m","xXHS•Xx",80,2024],
+[239,"patricia466645@hotmail.com","HUYxQP6@di8oS97v","P1s31r0X",79,2023],
+[240,"isabela764646@gmail.com","PjM7Z0EFu9XiRA33","M4fiaScope2024",58,2024],
+[241,"beatriz897247@gmail.com","7Pm4wNZinWP#hlBr","King3Pro",65,2022],
+[242,"bianca842148@outlook.com","X5zAOMM3Slb$ZqLh","Rato&$Bullet",50,2022],
+[243,"maicon688549@gmail.com","KdE3YOWZW3Bw8ryX","Round•God•BR",50,2024],
+[244,"gustavo320050@gmail.com","jcs@3rkr162x6$25","XxMorro•xX",68,2024],
+[245,"silvia112151@yahoo.com.br","E!I0Uee9Vo9ksJ7k","Cr142024",64,2022],
+[246,"beatriz983452@outlook.com","gRb86$8Q1TLLveMH","NinjaLegend99",65,2023],
+[247,"rafael578053@gmail.com","K@kq!jJGqJJGbowt","WolfxQueen",60,2024],
+[248,"ricardo894454@hotmail.com","eRkst#0XE4vASgHo","B1gode&$Round",61,2023],
+[249,"igor880355@hotmail.com","WX8Hs3bK5WOfmT3I","Wolf•Mira•7",75,2023],
+[250,"suelen740856@yahoo.com.br","EyRxObbib0mn5SCK","XxRei99",56,2023],
+[251,"larissa193157@hotmail.com","pplqWxoxGL7j6J2P","Alph4FF",52,2022],
+[252,"otavio736658@outlook.com","hHHw4i@zYw@ns3Bn","Alph4Mira99",67,2022],
+[253,"beatriz510559@yahoo.com.br","c#taeXItQYa$@93Z","Inferno1Shadow",52,2022],
+[254,"luana889860@gmail.com","TQMZhlURk6LzwfXy","Pegasus&$Pro",64,2022],
+[255,"natalia897061@gmail.com","4yreydE@XiN#5ceR","Fenix•Fire•7",56,2024],
+[256,"sabrina957062@yahoo.com.br","tDjes@c8fFqbwgNm","xXHead•Xx",75,2022],
+[257,"bruno274263@gmail.com","#Ciz2RZPprPBfwQi","P1s31r0PvP",60,2024],
+[258,"elaine370364@yahoo.com.br","FfrmWuc@kaawlK18","MrRei4",76,2022],
+[259,"alexandre957065@yahoo.com.br","0Ewex#lMS1aEypmU","Fire&Glock",59,2024],
+[260,"marcos552866@gmail.com","yot8#wufgUKA3GQ6","Chicote&$Fogo",64,2023],
+[261,"vinicius147667@yahoo.com.br","$ojE4P1zPDoPDmE0","Killer•Shadow•BR",84,2022],
+[262,"suelen893668@gmail.com","3sB6wXVr6yTIzQqe","xXCria•xX",54,2023],
+[263,"fernanda282069@yahoo.com.br","61vRCLuvDl0@B87J","F1r3zK",53,2023],
+[264,"priscila811470@hotmail.com","ta1ff8!e2Y9m5#Ek","xXStormReal",65,2022],
+[265,"gustavo687271@outlook.com","Elc9Nu6d67rZxV7a","God•Fire",76,2022],
+[266,"felipe585972@yahoo.com.br","IAkQh$UgoXU7fUUw","Pegasus&$Cria",71,2024],
+[267,"marcos326773@outlook.com","Eo9ACPTI!2JgiVS5","Elite•God•BR",85,2024],
+[268,"simone973074@outlook.com","5Viy6lkYwKjnvJos","XxFogo•Xx",80,2024],
+[269,"pedro580375@yahoo.com.br","q8S14cLyicDQ0RP@","G3l04",63,2024],
+[270,"monique598276@hotmail.com","NvHD9VKgsTK6vuKx","RaizDark•",85,2023],
+[271,"julia618777@hotmail.com","4HVxAeOSsV5uMpdZ","Pixel&Mira",65,2022],
+[272,"samuel355678@gmail.com","!QL8Ls4Ro9froNdZ","B1gode&$Scope",59,2023],
+[273,"priscila190179@hotmail.com","CJzck5l$Yy@O$hUY","Legend•FF•7",72,2022],
+[274,"elaine119980@outlook.com","SSN5lB414Ku21rls","xXIce7",73,2023],
+[275,"murilo208381@yahoo.com.br","la0I1w7rzxWL@fMM","Gl0ckX",80,2024],
+[276,"lucas352382@outlook.com","M8pK1w@FdpJ#iU93","C0rvoGodOficial",64,2022],
+[277,"anderson128783@outlook.com","uhsO7rTugIU1TgLL","AlphaxFire",57,2023],
+[278,"eduardo400284@gmail.com","vPOMIUmTsbrKV@0R","Chicote&$Vip",54,2024],
+[279,"leonardo408785@gmail.com","16joqc9SNUr4RwMd","Mira•Shadow•FF",59,2024],
+[280,"diego471286@outlook.com","qAqk2ojc93fzne$h","•Rush•xX",58,2024],
+[281,"bruno594287@gmail.com","mpAzxSdlsJSTu!E!","G4s7",66,2022],
+[282,"sabrina413888@outlook.com","vamB!8Ux4nxTW2B$","PiseiroFox7",50,2024],
+[283,"paulo280789@hotmail.com","#UKfkP#oXK6N4C0L","FF0Rush",70,2022],
+[284,"elaine393790@gmail.com","@nY4kpsYZnviUzRz","Sapequinha&$Booyah",54,2023],
+[285,"felipe556391@outlook.com","ZT8Z@$Js6npG@#Dr","Boss•Raiz•BR",64,2023],
+[286,"ana393492@yahoo.com.br","PtMmj#7zL#@!HRce","xXShadow•Xx",54,2023],
+[287,"samuel716593@yahoo.com.br","6eewMv@3rNX@o@88","B3c071",74,2023],
+[288,"monica910594@yahoo.com.br","TKPhdfqUSdRWm2ST","BooyahMira•",53,2023],
+[289,"ricardo611395@gmail.com","iNoRvcPe62$1Ic8c","Morro3Wolf",65,2022],
+[290,"jefferson260196@yahoo.com.br","mAR#!RvMU3z#jBKH","Tiozão&$Cria",74,2023],
+[291,"larissa25520@outlook.com","Ii82ASjM!M3Oz1ZG","Wolf•Fenix•7",64,2024],
+[292,"pedro94571@hotmail.com","#B7I3hzU7sEtM30O","•Fogo7",85,2022],
+[293,"alexandre57022@hotmail.com","GEZEotydFN7@32ez","F0xRank",63,2023],
+[294,"gabriela38833@gmail.com","@chkOMi0UlYrEo!p","DonoRei4",51,2023],
+[295,"felipe24784@hotmail.com","pOQXE2BsnwBJ40Gh","Nite•Scope",83,2023],
+[296,"thiago61855@yahoo.com.br","8FJsU8VNcegEGXNU","B1gode&$Pro",73,2024],
+[297,"karina73646@gmail.com","YGMlEMAu4O0eJk@8","Clutch•Light•BR",84,2022],
+[298,"vinicius52757@gmail.com","T1P6dgx4raZzNOko","•Morro99",77,2022],
+[299,"gustavo77228@outlook.com","59rHwPKzk1VxYWCc","M1r4$",83,2024],
+[300,"paulo42489@outlook.com","vgZ2HtlVvpb36#pC","XxGodRank",64,2022],
+[301,"felipe725910@hotmail.com","3ABKy1x0sdLHE5FV","Ice4Booyah",67,2023],
+[302,"marina868211@hotmail.com","PYBX2GjmhgQE8Tfa","Rato&$Light",79,2022],
+[303,"elaine316612@gmail.com","wHv!#R7qlO3sHoOf","Alpha•Fogo•7",69,2023],
+[304,"henrique531213@outlook.com","O3vO@t4gytgDxe8H","xXGelo99",73,2023],
+[305,"felipe166814@yahoo.com.br","T@6#ospSlAKxv$IB","M1r4Oficial",77,2022],
+[306,"beatriz503315@yahoo.com.br","mQdKpYVnPtdk696I","RaizNoob•",61,2023],
+[307,"roberto632316@hotmail.com","BgKPhjWlZGwEZlcA","Boss•Head",52,2024],
+[308,"bianca297517@outlook.com","@3NqTmV$z@5X8I2l","Kikker&$Cria",75,2023],
+[309,"silvia252218@gmail.com","$R7Ct#kL73k9MtqM","Bullet•Beco•xX",61,2023],
+[310,"rafael225319@gmail.com","$n$20m7GTGk!co7w","xXNite7",68,2024],
+[311,"gabriel781920@outlook.com","O65HRxBxkHn3caYo","A1mBR",75,2022],
+[312,"alan897421@outlook.com","UYMlqrbyocydA9sE","xXMiraRank",80,2023],
+[313,"paulo342722@yahoo.com.br","2covt4@8c5FzLYgQ","BecoXBooyah",55,2023],
+[314,"felipe576423@gmail.com","@Z@$@Dhc2OiI18o#","Pedágios&$Shadow",77,2023],
+[315,"renan134024@hotmail.com","Ky8S4D!CR7qLX1U8","Legend•Elite•xX",78,2024],
+[316,"larissa891125@hotmail.com","wzu@m1#MEAgcTHTu","xXLegend•xX",68,2024],
+[317,"debora805526@gmail.com","DpC@HRTfIt$ng46o","P1x3l•",52,2022],
+[318,"julia931127@gmail.com","vpAUuL4!#mtUQrpz","TheAimPvP",56,2024],
+[319,"tatiana659228@outlook.com","!vkIV1UFt1Dr2006","Inferno0Scope",50,2022],
+[320,"karina338529@gmail.com","ikROZv3hYethL1ZM","Chicote&$Aim",73,2022],
+[321,"gabriela964730@hotmail.com","Z5A4SZzMkeQXqKBl","Storm•Blade•xX",72,2022],
+[322,"vinicius138331@gmail.com","HEM2!ohVH!Tpgp5M","•God99",83,2023],
+[323,"ricardo973732@hotmail.com","SMKrWFnPyU6ms20k","K1ng•Xx",79,2023],
+[324,"sabrina830933@gmail.com","VZYH#24@1us!q@6q","WolfReal",58,2023],
+[325,"sabrina846134@yahoo.com.br","euVp0opVLftpVNVM","IceXNite",57,2024],
+[326,"diego791035@gmail.com","NKBx@apSif19N5RW","Menino&$Gelo",51,2022],
+[327,"monique837136@yahoo.com.br","tPl0XDYRf4JlvdNp","Gas•Storm•FF",58,2024],
+[328,"everton186637@hotmail.com","8!cpxcJAF4kPZf@c","•God•Xx",62,2024],
+[329,"ana964938@outlook.com","WGlomvKsxGltN0vh","H34dReal",61,2023],
+[330,"camila588239@yahoo.com.br","mOs0PHWpgzEE#$!X","ÚltimoSniperBR",51,2024],
+[331,"regina766940@gmail.com","9d0DcImFqM05k!As","Rush1Wolf",70,2023],
+[332,"simone794241@yahoo.com.br","fa7Lvah9IGWSB$Kf","Tiozão&$Pro",60,2022],
+[333,"celia301442@hotmail.com","J3A!ORH5IFPRA6Qc","Mira•Blade•BR",69,2022],
+[334,"marina384343@yahoo.com.br","@Ykjd4pTWTXwbp7V","•HS•Xx",80,2022],
+[335,"pedro560644@outlook.com","ylMCD#UeJ#AazYoJ","B00y4hOficial",50,2022],
+[336,"eduardo387545@gmail.com","qiqHDJycG6a2gP30","PiseiroFogo",60,2024],
+[337,"felipe692246@gmail.com","CgJ15OaYyQkdC2jF","Rei$Light",83,2023],
+[338,"bruno258447@gmail.com","93dQGFn8ERgQEj4m","Tropa&$Mira",71,2023],
+[339,"felipe718348@outlook.com","iqh4hM3inhgLWZm0","Vip•Inferno•BR",55,2022],
+[340,"paulo801449@gmail.com","Rd6Qynnbiyq$GT19","xXBoss•Xx",79,2023],
+[341,"vanessa325550@gmail.com","hqN3$TNss8NRLVbs","St0rmPvP",78,2022],
+[342,"silvia663351@hotmail.com","zziRy87QQM1Qun6f","BR•",85,2022],
+[343,"patricia864352@hotmail.com","E9QWAZxaUbjTdosL","Gelo4Noob",64,2024],
+[344,"ana426253@hotmail.com","KwCHwRFwzcwHmcrW","B1gode&$Booyah",73,2022],
+[345,"aline847454@hotmail.com","VVv3ipsqyyWVO2Ff","Elite•Aim•BR",71,2022],
+[346,"bianca636855@hotmail.com","gJq$@Ak8iv$X$V#7","•Queen•xX",84,2023],
+[347,"rodrigo910656@yahoo.com.br","IZeACz5EYBN2WuVG","P1x3l2020",73,2024],
+[348,"karina950057@outlook.com","Df7$R25730V#OIWd","BooyahGhost4",55,2023],
+[349,"beatriz688358@gmail.com","L!$kJDmpjUezQzQG","PixelxFF",66,2024],
+[350,"adriano325859@outlook.com","bMKSZZb8$tYDDA8D","Menino&$Blade",67,2022],
+[351,"gabriel612960@hotmail.com","21A45dVrqNb#TRC1","Nite•Queen•7",59,2024],
+[352,"priscila138061@gmail.com","rtQYWAYiXy8nQ5Ml","XxLight7",64,2024],
+[353,"felipe900562@gmail.com","xziXKADLi6hVbvP0","M1r47",65,2023],
+[354,"jonas883563@gmail.com","XAqAN38uNz!6Jzas","P3gaMira7",38,2025],
+[355,"wagner638864@yahoo.com.br","67flK6SMYw1Fw36X","Inferno$Raiz",68,2023],
+[356,"celia171565@hotmail.com","uJLiB#0pVjn!P05v","Kikker&$Fire1",66,2023],
+[357,"beatriz856766@yahoo.com.br","RZyYebGorP7@7ikF","Alpha•Glock•BR",59,2023],
+[358,"vinicius379467@gmail.com","mwLpYvjbIt4TwBeB","•Inferno•xX",60,2024],
+[359,"isabela739968@outlook.com","4gagWzFVEzlc1dbR","Inf3rn0•BR",70,2025],
+[360,"leticia373669@gmail.com","1$nPPyAY2pDBnTPw","TrovãoBooyah99",44,2023],
+[361,"luana448570@yahoo.com.br","CiJVfiB0M#nvGmPX","Noob0Elite",50,2023],
+[362,"samuel889971@gmail.com","Qc5W$D!bDcpNE2Fk","Kikker&$Head",41,2025],
+[363,"renata348472@yahoo.com.br","AeE4QrJOf1KdDQRF","Wolf•HS•xX",61,2024],
+[364,"leonardo725073@outlook.com","x4ai@iygsAqlwAE!","xXPro•Xx",45,2025],
+[365,"leticia423674@hotmail.com","2wFMK5zI9kUYWv84","Gh0stReal1",59,2024],
+[366,"rodrigo132475@yahoo.com.br","2kMtwGW7N6KW9jQr","DropFogoPvP",57,2023],
+[367,"lucas121076@outlook.com","@Z1YVX@Nj0epXuy3","IcexBooyah",39,2023],
+[368,"juliana703277@gmail.com","X2FF9eUdsH6sGFub","Menino&$Scope1",52,2025],
+[369,"leandro231678@hotmail.com","2v2GM!WN0lnSsIAY","Rush•Scope•BR",54,2024],
+[370,"lucas258779@gmail.com","11K3vwVxrz@x!o5B","•Fenix•Xx",40,2024],
+[371,"carolina414380@outlook.com","04nvkLkWpJiRdE9@","P1x3lFF",33,2025],
+[372,"alexandre111881@gmail.com","mBaWI@8R2RVROEUZ","FumaçaBullet7",30,2023],
+[373,"mateus105082@yahoo.com.br","ZrdpJFV58$0yaPcU","Cria•Wolf",52,2024],
+[374,"karina482683@yahoo.com.br","ZkS28mXLys!eq#lM","Pedágios&$Clutch",50,2025],
+[375,"thiago889984@hotmail.com","FBvln3duPXJCG8pr","Light•God•7",40,2024],
+[376,"murilo466685@gmail.com","RWW3DCHoLlolRyoV","•Vip7",35,2025],
+[377,"lucas609286@gmail.com","yX2OUqCnYb6OsLC#","HS2020",54,2025],
+[378,"diego156287@outlook.com","N!pJ9B#LWhQtACgw","FumaçaPiseiro4",68,2024],
+[379,"regina742788@outlook.com","28SYYjKKyYmqPgM6","Gelo0Fenix",40,2023],
+[380,"rodrigo576989@hotmail.com","ABzbUnsW2vhmT8wg","Kikker&$King",38,2024],
+[381,"bianca761990@hotmail.com","epEY@MwWl7WJ4Vbp","Rush•Fogo•xX",67,2024],
+[382,"anderson468591@gmail.com","9JmxX93MqmPixZcY","xXGhost•Xx",61,2025],
+[383,"bruno950192@gmail.com","Apxxa5OpfqAulGek","G0dkk",63,2024],
+[384,"leticia793193@gmail.com","FMfL4r@OT$AmfEey","MrFogoX",53,2025],
+[385,"regina453994@outlook.com","Jq2jGHWuZ6kG2sAj","Drop1Glock",38,2025],
+[386,"elaine937995@hotmail.com","1tO3WdFjIpo0iQlU","Menino&$Vip",42,2025],
+[387,"gabriela116196@gmail.com","WCWnpwN@mSKImgvO","Head•Scope•xX",39,2023],
+[388,"raquel75970@yahoo.com.br","qHb$tqsWIgVF16x4","XxPixel99",64,2025],
+[389,"gabriela80081@hotmail.com","NlN0OlkjElvhkK#b","Sh0tOficial",62,2024],
+[390,"felipe94372@gmail.com","Zbya2SFf5vCwjUr$","DropLight•",38,2024],
+[391,"leticia71153@gmail.com","RFpLM9LHBaYBN$e7","Shot•Beco",61,2024],
+[392,"lucas85424@outlook.com","MTnaSxZTbm3@zk$t","Rato&$Gelo",33,2024],
+[393,"daniel47045@yahoo.com.br","YVMU2xIn44urT3aT","Morro•Rush•7",30,2023],
+[394,"julia31906@yahoo.com.br","1Qeuz9Ip1@#qPZ!X","•Booyah•Xx",42,2024],
+[395,"gustavo35487@outlook.com","!bEgR2b39LK@k2Ft","HS7",36,2023],
+[396,"thiago53178@hotmail.com","2z8n!xytDpqZeJys","M4quinaFogoBR",45,2024],
+[397,"rafael72319@yahoo.com.br","NDCR29h$2gMoIUJS","Beco•Legend1",42,2023],
+[398,"carolina166910@gmail.com","gPBK8Jm3xG@UQMom","Sapequinha&$BR",50,2023],
+[399,"fabio966411@outlook.com","EJAXlnqpfyy5mjRM","Dark•Noob•FF",51,2024],
+[400,"bianca171712@hotmail.com","y1GSU5p3i91!cvJq","•Gas•xX",64,2025],
+[401,"eduardo751213@yahoo.com.br","$jv4$XXZIAxauBb$","L0b0•BR",66,2023],
+[402,"leonardo585514@outlook.com","pvCfELfsJrIgFAoa","F4zFogo•",46,2024],
+[403,"priscila236315@outlook.com","r0LPhbTCJwGcnWGA","Elite3Vip",68,2024],
+[404,"marcos747916@hotmail.com","5D3Vs9l#x6xwy@xK","B1gode&$FF",50,2024],
+[405,"adriano407717@gmail.com","sj2F6ZmrbmWXcobf","Crush•Fenix•FF",41,2024],
+[406,"raquel122118@gmail.com","nRkzr94uNQ9tFhIp","xXBR•Xx",47,2023],
+[407,"tatiane268019@yahoo.com.br","saCdD2XsTKCXo@vo","Crush•BR",36,2025],
+[408,"cristiane646720@gmail.com","Ukftw2Qx2tMKSnI#","GuriShadowX",52,2023],
+[409,"bianca340121@outlook.com","sX59io2JslPqxXTO","Dark3Alpha",34,2023],
+[410,"michele646322@hotmail.com","FX1##DXk1ClEUaAc","B1gode&$Beco",60,2025],
+[411,"camila672323@outlook.com","rL6s1FAChrpsWd2V","Round•God•7",38,2023],
+[412,"rodrigo359124@gmail.com","sUskFjb1tx8rM80R","xXFire•Xx",67,2023],
+[413,"thiago355425@gmail.com","ew!ubY26H!ND2uIl","Inf3rn0Rank",30,2024],
+[414,"camila458626@yahoo.com.br","xj79OZWvgV2yInnj","NinjaCria4",43,2024],
+[415,"ricardo562327@hotmail.com","niBbNyzeEIkf9fgO","Round•Scope",51,2023],
+[416,"henrique752328@hotmail.com","OYTqmQ0!m!tdW9eL","Pegasus&$Fenix",30,2024],
+[417,"larissa479429@hotmail.com","su!R5qRLU3fXEAjt","Mira•Drop•7",35,2025],
+[418,"diego607130@gmail.com","#m6OvLuiJUTljw6H","•Vip71",36,2023],
+[419,"fernanda303131@yahoo.com.br","fUKZ0q4U$OVk0!5H","G4sx",58,2025],
+[420,"camila501132@gmail.com","tnLWuZjCX7lS777n","OuroLight•BR",69,2025],
+[421,"renan426833@yahoo.com.br","QiOR@B8oJ6et8sBO","Ghost&Storm",36,2024],
+[422,"camila692234@yahoo.com.br","8BgBc2IGwksiJZkM","Rato&$Killer",68,2024],
+[423,"monica401535@gmail.com","l2RMvzS198u3TXbz","Ice•Inferno•7",63,2023],
+[424,"samuel123236@hotmail.com","6s#Oo0Ha5q5meBy1","xXStorm•xX",50,2025],
+[425,"otavio454137@outlook.com","AybVUcMN!p#600TT","F1r3kk",40,2025],
+[426,"thiago388038@yahoo.com.br","2Vwu3WK3Kmlnlc0n","RaioProReal",63,2024],
+[427,"karina924739@gmail.com","L1BC6Woz8pS70YaV","Gelo•Pro",36,2025],
+[428,"monica603640@yahoo.com.br","Ea1ebdtVOQv3EYyY","Tropa&$Fogo",48,2024],
+[429,"luana384641@yahoo.com.br","Ou3Dmq!pYHuPAlld","Wolf•Clutch•7",38,2025],
+[430,"everton229042@yahoo.com.br","dq6TxECMyFWHgJks","XxNoob•xX",31,2025],
+[431,"isabela281743@yahoo.com.br","pnsKHxlj#UAYm@c0","V1p•Xx",70,2025],
+[432,"jonas714844@outlook.com","5uxMbwepRS9auGpy","$GeloRank",34,2023],
+[433,"anderson349645@hotmail.com","UoBdPrCkqIJ9zlSL","Boss•Pro",31,2025],
+[434,"anderson755246@hotmail.com","GwzJYnNvA@352IOn","B1gode&$Blade",61,2024],
+[435,"natalia712647@gmail.com","5ve$G0LTYdoxP2xT","Boss•Cria•7",42,2025],
+[436,"diego615148@gmail.com","bObQB7PDiXKBBnJj","xXFox•xX",53,2024],
+[437,"renan620649@outlook.com","zzg##fJ1pp5vPXEc","K1ngRank",56,2025],
+[438,"paulo565950@hotmail.com","ZefRci8m1MJOSZkO","M4fiaCrushRank",66,2023],
+[439,"monique908251@gmail.com","VndCgbrnP3CvlyVa","Gelo•Wolf",55,2024],
+[440,"rafael598552@gmail.com","HQWIvr6pqOs05pE9","Pedágios&$Alpha",32,2023],
+[441,"rodrigo470053@gmail.com","HLkTFAjj#hBbB7Xy","Dark•Gelo•xX",50,2025],
+[442,"wagner942054@outlook.com","N6t!nqCUX5$zZyiJ","XxShadow99",43,2025],
+[443,"isabela341355@yahoo.com.br","noEc6xId85THpkT3","B3c0BR",49,2025],
+[444,"anderson646756@gmail.com","4IVmgW2yLyZwJ#3n","ZéDropOfc",62,2024],
+[445,"leonardo288757@gmail.com","eIEimJCZYYmCI#Av","Light•Elite",45,2023],
+[446,"raquel571858@gmail.com","mx!9NEvOivxQ6sb8","Tropa&$Shot",70,2024],
+[447,"beatriz379759@gmail.com","T8a@F8ofcLD!vsmm","Beco•Head•BR",41,2024],
+[448,"caio994060@outlook.com","@GU6bTMQ9oIcs0Cs","XxClutch99",58,2024],
+[449,"jefferson805661@outlook.com","AlyWnJ5wHSQY1JNy","Sh0t",31,2023],
+[450,"amanda810162@yahoo.com.br","SKob#s7tLuM@KiLb","•Queen•",51,2025],
+[451,"amanda187163@yahoo.com.br","Na3TagGrSK!tlIsz","Piseiro•Glock",48,2025],
+[452,"leonardo152664@yahoo.com.br","TFX2ZmHMNw3PrzGr","Sapequinha&$Queen",35,2024],
+[453,"gabriel587165@yahoo.com.br","xW3mr4O!T7T27107","Morro•God•FF",49,2024],
+[454,"fernanda595466@hotmail.com","$VqLgYqZa76gkhIn","xXGod•Xx",56,2023],
+[455,"claudia888867@outlook.com","hp$gAs#rCtMNa@zo","H34dPvP",36,2024],
+[456,"patricia258768@hotmail.com","An8d!4YhpMZ9xEH4","$Noob4",68,2023],
+[457,"pedro402769@hotmail.com","Ev$z89LLm#VJYXn7","Dark•Rush",57,2023],
+[458,"henrique848870@gmail.com","XbMe4fTr76JbuT!!","Sapequinha&$Beco",39,2023],
+[459,"andre348071@outlook.com","R6rJMYi9W8x!HqPS","Glock•Shot•7",62,2023],
+[460,"ana360772@hotmail.com","mn#8PDEnwX1ihGoe","•Legend7",34,2023],
+[461,"adriano148273@hotmail.com","Pn5WrzzG@4KCzu3y","Bl4d399",58,2024],
+[462,"mateus433474@gmail.com","raU0jRx#yA8!TTri","Queen•Xx",70,2025],
+[463,"claudia228075@hotmail.com","Mmp#DgQcCLGXTiuK","Inferno0Vip",54,2023],
+[464,"patricia919276@outlook.com","Zho8HdeR1HzQhrAQ","Pegasus&$Pro1",66,2023],
+[465,"beatriz157977@outlook.com","j1k9qIfne#!CS39M","Bullet•Dark•BR",45,2024],
+[466,"simone721578@gmail.com","9gXWq32ro4pVTyR3","xXCrush•Xx",31,2023],
+[467,"leandro116479@hotmail.com","0fbFhjhq4xKfOSFL","W0lf$",44,2023],
+[468,"amanda225880@gmail.com","GA#TC4MULFIO!ngS","MsBossOfc",60,2025],
+[469,"marcos324681@hotmail.com","NApVseE46oc#eIJX","Morro•Gelo",47,2023],
+[470,"cristiane729082@yahoo.com.br","cWX4fCAWx3gNeSdR","Menino&$Ghost",33,2024],
+[471,"renan800483@gmail.com","nXK72HuW7EqbJJkF","Alpha•Clutch•FF",31,2024],
+[472,"felipe549384@outlook.com","IGbpNPHw47c4b7eT","•Lobo99",66,2024],
+[473,"michele195985@gmail.com","JOi4xHJH#qDwsgDo","G4sRank",65,2023],
+[474,"suelen619986@gmail.com","DhHGcTfESnj!4o$j","DeusKillerBR",62,2024],
+[475,"jonas216987@yahoo.com.br","KsdPUQ0V8LduVfLt","BR4Sniper",66,2024],
+[476,"sabrina612988@outlook.com","BWetWkjC!1pg84OI","Rato&$Crush",36,2025],
+[477,"vanessa693089@hotmail.com","6OoE40UkT!jU9D51","Booyah•King•xX",45,2024],
+[478,"michele326390@outlook.com","KROpk01!s#zx6bvp","xXKing•xX",64,2023],
+[479,"tatiana265491@hotmail.com","e3dvjq$X2TqZELpR","M0rr0x",65,2025],
+[480,"isabela174192@gmail.com","T5053L9rx$ktaV6W","DiamanteHeadzK",68,2025],
+[481,"leandro557693@gmail.com","DM#Rg$2KPXOwsfA3","SniperxPixel",62,2025],
+[482,"samuel262994@outlook.com","KvpKJ@4CvKHnDJsm","Chicote&$Rei",66,2025],
+[483,"julia984495@hotmail.com","a@dVAK24q6Lop43#","Glock•God•FF",31,2025],
+[484,"thiago679596@gmail.com","CjPu!QJ6$jOe3mOy","XxGhost•xX",47,2025],
+[485,"marina50290@hotmail.com","WCzH8t@x#KqzlBa3","G0dRank",32,2025],
+[486,"andre16351@yahoo.com.br","HWES9xMDL@@YT9Lm","$Gelokk",69,2023],
+[487,"roberto63312@hotmail.com","2ow7OoSYq9@0EdLI","FF$Bullet",48,2024],
+[488,"maicon62953@outlook.com","O0Y42ZHgI@CRfN50","Chicote&$Glock",56,2023],
+[489,"thiago64014@hotmail.com","ccWlQTigAUzuYDLu","FF•King•FF",64,2023],
+[490,"vanessa12235@gmail.com","cn!Y@fuKMdDFeIpW","XxHead7",43,2025],
+[491,"alexandre23916@gmail.com","j!1cbtmYyNP2$cMJ","El1t3Ofc",38,2025],
+[492,"jefferson87237@yahoo.com.br","L2lC0J9K!FWc#YVn","F4zBooyah7",46,2025],
+[493,"patricia83258@outlook.com","9nNQskmvA@FksZ8D","Inferno4King",31,2024],
+[494,"michele61029@outlook.com","teP0aIA@#OEP79$k","Pedágios&$Scop1",61,2024],
+[495,"marina365510@gmail.com","vz4oe2#v@r1ZbLp3","Shadow•Beco•BR",54,2023],
+[496,"cristiane708811@hotmail.com","sLAVG87AQrv8bO1w","XxStorm99",63,2024],
+[497,"aline407412@hotmail.com","m6Qmh7uiSCSbyJK2","Dr0p",34,2023],
+[498,"alan517313@hotmail.com","jtnBJwHnqXQJ8Ava","RaizStormX",53,2025],
+[499,"diego334814@hotmail.com","8aPjgr$428PM!pEY","Aim4Glock",35,2025],
+[500,"tatiana681615@outlook.com","OkBvJs34@Gp3SwdU","Sapequinha&$Scope",54,2025]
 ];
 const contas=D.map(([id,email,senha,nick,level,ano])=>({id,email,senha,nick,level,ano}));
 const LINK="/redirecionar.html";
@@ -409,52 +855,69 @@ function saveUsadas(){try{localStorage.setItem("ffs_usadas",JSON.stringify(usada
 saveUsadas();
 const conta=()=>contas.find(c=>c.id===st?.id);
 let socialClaims=0;
-const SOCIAL_FLOOR=8;
+const SOCIAL_FLOOR=37;
 const SOCIAL_MS=30000;
-const NOMES=["Lucas","Marina","Pedro","Ana","Felipe","Julia","Rafael","Camila","Bruno","Beatriz","Gabriel","Larissa","Mateus","Isabela","Thiago","Amanda","Gustavo","Fernanda","Diego","Bianca","Vinicius","Leticia","Andre","Carolina","Eduardo","Renata","Marcos","Sabrina","Leonardo","Patricia","Ricardo","Vanessa","Daniel","Monica","Alexandre","Gabriela","Henrique","Tatiane","Igor","Aline"];
-const CIDADES=["SP","RJ","BH","SSA","Recife","Fortaleza","Curitiba","POA","Brasília","Manaus","Belém","Goiânia","Campinas","Santos","Niterói"];
+const BANK_TOTAL=500;
+/* valor aleatório do banco a cada abertura (persuasão) */
+const bankSeed=Math.floor(180+Math.random()*220); /* 180–399 visíveis no banco */
+const NOMES=["Lucas","Marina","Pedro","Ana","Felipe","Julia","Rafael","Camila","Bruno","Beatriz","Gabriel","Larissa","Mateus","Isabela","Thiago","Amanda","Gustavo","Fernanda","Diego","Bianca","Vinicius","Leticia","Andre","Carolina","Eduardo","Renata","Marcos","Sabrina","Leonardo","Patricia","Ricardo","Vanessa","Daniel","Monica","Alexandre","Gabriela","Henrique","Tatiane","Igor","Aline","Samuel","Priscila","Murilo","Debora","Caio","Natalia","Fabio","Elaine","Otavio","Luana"];
+const CIDADES=["SP","RJ","BH","SSA","Recife","Fortaleza","Curitiba","POA","Brasília","Manaus","Belém","Goiânia","Campinas","Santos","Niterói","Guarulhos","Osasco","Sorocaba"];
+const STATUS=[
+  {t:"acabou de <b>resgatar</b>",w:3},
+  {t:"<b>reservou</b>",w:4},
+  {t:"está <b>resgatando</b>",w:2},
+  {t:"recebeu <b>na hora</b>",w:2},
+  {t:"liberou a conta",w:2}
+];
+function pickStatus(){
+  const bag=[]; STATUS.forEach(s=>{ for(let i=0;i<s.w;i++) bag.push(s.t); });
+  return bag[Math.floor(Math.random()*bag.length)];
+}
 const socialUsed=new Set();
 function realLeft(){return Math.max(0,contas.length-usadas.length)}
-function displayLeft(){return Math.max(SOCIAL_FLOOR, realLeft()-socialClaims)}
+function displayLeft(){
+  const base=Math.max(SOCIAL_FLOOR, bankSeed-socialClaims-usadas.length*3);
+  return Math.min(base, Math.max(SOCIAL_FLOOR, realLeft()));
+}
 const refreshLeft=()=>{
- const n=displayLeft();
- $("left").textContent=n;
- const sc=$("statContas"); if(sc) sc.textContent=n;
+  const n=displayLeft();
+  $("left").textContent=n;
+  const sc=$("statContas"); if(sc) sc.textContent=n;
 };
 refreshLeft();
 function pickSocialAccount(){
- const pool=contas.filter(c=>!usadas.includes(c.id)&&!socialUsed.has(c.id));
- const src=pool.length?pool:contas.filter(c=>!usadas.includes(c.id));
- if(!src.length) return null;
- const c=src[Math.floor(Math.random()*src.length)];
- socialUsed.add(c.id);
- if(socialUsed.size>Math.min(40,contas.length-1)){
-  const first=[...socialUsed][0]; socialUsed.delete(first);
- }
- return c;
+  const pool=contas.filter(c=>!usadas.includes(c.id)&&!socialUsed.has(c.id));
+  const src=pool.length?pool:contas.filter(c=>!usadas.includes(c.id));
+  if(!src.length) return contas[Math.floor(Math.random()*contas.length)];
+  const c=src[Math.floor(Math.random()*src.length)];
+  socialUsed.add(c.id);
+  if(socialUsed.size>80){ const first=[...socialUsed][0]; socialUsed.delete(first); }
+  return c;
 }
 function showLiveToast(c){
- const toast=$("liveToast"), txt=$("liveTxt");
- if(!toast||!txt||!c) return;
- const nome=NOMES[Math.floor(Math.random()*NOMES.length)];
- const cid=CIDADES[Math.floor(Math.random()*CIDADES.length)];
- const agoras=["agora","há 12s","há 28s","há 41s","há 1 min"];
- const quando=agoras[Math.floor(Math.random()*agoras.length)];
- txt.innerHTML="<b>"+nome+" · "+cid+"</b> reservou <em>"+c.nick+"</em> · Nv."+c.level+" · "+quando;
- toast.classList.add("on");
- clearTimeout(showLiveToast._t);
- showLiveToast._t=setTimeout(()=>toast.classList.remove("on"),7200);
+  const toast=$("liveToast"), txt=$("liveTxt");
+  if(!toast||!txt||!c) return;
+  const nome=NOMES[Math.floor(Math.random()*NOMES.length)];
+  const cid=CIDADES[Math.floor(Math.random()*CIDADES.length)];
+  const st=pickStatus();
+  const agoras=["agora","há 8s","há 19s","há 27s","há 41s","há 1 min"];
+  const quando=agoras[Math.floor(Math.random()*agoras.length)];
+  txt.innerHTML="<b>"+nome+" · "+cid+"</b> "+st+" <em>"+c.nick+"</em> · Nv."+c.level+" · "+quando;
+  toast.classList.add("on");
+  clearTimeout(showLiveToast._t);
+  showLiveToast._t=setTimeout(()=>toast.classList.remove("on"),7200);
 }
 function tickSocial(){
- if(document.hidden) return;
- const c=pickSocialAccount();
- if(!c) return;
- if(socialClaims < Math.max(0, realLeft()-SOCIAL_FLOOR)) socialClaims++;
- refreshLeft();
- showLiveToast(c);
+  if(document.hidden) return;
+  const c=pickSocialAccount();
+  if(!c) return;
+  socialClaims+=1+Math.floor(Math.random()*3); /* some 1–3 do banco */
+  refreshLeft();
+  showLiveToast(c);
 }
-setTimeout(()=>{ tickSocial(); setInterval(tickSocial, SOCIAL_MS); }, 4000);
+setTimeout(()=>{ tickSocial(); setInterval(tickSocial, SOCIAL_MS); }, 3500);
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden) refreshLeft(); });
+ });
 
 let sorteando=false;
 let sorteioTimer;
@@ -650,7 +1113,7 @@ function updateCountdown(){
  if(!st?.order)return;
  const seconds=Math.ceil(remainingOrderMs()/1000);
  $("orderCountdown").textContent=[Math.floor(seconds/3600),Math.floor(seconds%3600/60),seconds%60].map(n=>String(n).padStart(2,"0")).join(":");
- $("orderTimeNote").textContent=seconds?"Guarde o protocolo · prioridade de entrega ainda hoje":"Janela de prioridade encerrada · sua ordem continua na fila acelerada";
+ $("orderTimeNote").textContent=seconds?"Guarde o protocolo · entrega na hora após validação":"Reserva registrada · entrega na hora pela equipe";
 }
 function renderOrder(){
  const c=conta(),o=st?.order;if(!c||!o)return;
@@ -660,7 +1123,7 @@ function renderOrder(){
 }
 $("copyOrder").onclick=()=>{
  const c=conta(),o=st?.order;if(!c||!o)return;
- copy(["FFSorteios — Ordem de serviço",o.protocol,"Conta #"+c.id+" · "+c.nick,"Level "+c.level+" · Ano "+c.ano,"E-mail: "+c.email,"Registro: "+new Date(o.createdAt).toLocaleString("pt-BR"),"2 convites declarados pelo participante; etapas declaradas concluídas.","Prioridade ativada. Entrega acelerada; senha protegida até a liberação."].join("\n"),$("copyOrder"));
+ copy(["FFSorteios — Ordem de serviço",o.protocol,"Conta #"+c.id+" · "+c.nick,"Level "+c.level+" · Ano "+c.ano,"E-mail: "+c.email,"Registro: "+new Date(o.createdAt).toLocaleString("pt-BR"),"2 convites declarados pelo participante; etapas declaradas concluídas.","Conta validada. Entrega na hora; senha protegida até a liberação."].join("\n"),$("copyOrder"));
 };
 setInterval(updateCountdown,1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateCountdown()});
