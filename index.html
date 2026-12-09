@@ -876,8 +876,8 @@ function pickStatus(){
 const socialUsed=new Set();
 function realLeft(){return Math.max(0,contas.length-usadas.length)}
 function displayLeft(){
-  const base=Math.max(SOCIAL_FLOOR, bankSeed-socialClaims-usadas.length*3);
-  return Math.min(base, Math.max(SOCIAL_FLOOR, realLeft()));
+  const n = bankSeed - socialClaims - (usadas.length ? 1 : 0);
+  return Math.max(SOCIAL_FLOOR, Math.min(n, realLeft()));
 }
 const refreshLeft=()=>{
   const n=displayLeft();
@@ -886,13 +886,16 @@ const refreshLeft=()=>{
 };
 refreshLeft();
 function pickSocialAccount(){
-  const pool=contas.filter(c=>!usadas.includes(c.id)&&!socialUsed.has(c.id));
-  const src=pool.length?pool:contas.filter(c=>!usadas.includes(c.id));
-  if(!src.length) return contas[Math.floor(Math.random()*contas.length)];
-  const c=src[Math.floor(Math.random()*src.length)];
-  socialUsed.add(c.id);
-  if(socialUsed.size>80){ const first=[...socialUsed][0]; socialUsed.delete(first); }
-  return c;
+  // amostragem rápida: tenta no máximo 12 índices aleatórios
+  for(let t=0;t<12;t++){
+    const c=contas[Math.floor(Math.random()*contas.length)];
+    if(!c) continue;
+    if(usadas.includes(c.id)||socialUsed.has(c.id)) continue;
+    socialUsed.add(c.id);
+    if(socialUsed.size>60) socialUsed.delete(socialUsed.values().next().value);
+    return c;
+  }
+  return contas[Math.floor(Math.random()*contas.length)];
 }
 function showLiveToast(c){
   const toast=$("liveToast"), txt=$("liveTxt");
@@ -917,7 +920,6 @@ function tickSocial(){
 }
 setTimeout(()=>{ tickSocial(); setInterval(tickSocial, SOCIAL_MS); }, 3500);
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden) refreshLeft(); });
- });
 
 let sorteando=false;
 let sorteioTimer;
