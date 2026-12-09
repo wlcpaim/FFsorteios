@@ -40,6 +40,18 @@ header{display:flex;align-items:center;justify-content:space-between}
 .btn.ghost::after{display:none}
 @keyframes shine{to{left:130%}}
 .foot{text-align:center;font-size:clamp(9px,1.15dvh,11px);color:rgba(255,255,255,.4)}
+.live-rail{min-height:34px;margin-top:2px}
+.live-toast{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:12px;background:linear-gradient(90deg,rgba(120,0,255,.18),rgba(0,191,255,.08));border:1px solid rgba(255,255,255,.12);opacity:0;transform:translateY(-6px);transition:opacity .35s,transform .35s;pointer-events:none}
+.live-toast.on{opacity:1;transform:none}
+.live-toast .pulse{width:8px;height:8px;border-radius:50%;background:#2CFF8F;box-shadow:0 0 10px #2CFF8F;flex-shrink:0;animation:livePulse 1.4s ease infinite}
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.85)}}
+.live-toast .live-txt{font-size:clamp(10px,1.35dvh,12px);line-height:1.35;color:rgba(255,255,255,.92);font-weight:600}
+.live-toast .live-txt b{color:var(--ouro);font-weight:800}
+.live-toast .live-txt em{font-style:normal;color:var(--azul)}
+.urgency{text-align:center;font-size:clamp(10px,1.3dvh,12px);color:rgba(255,255,255,.55);margin-top:-4px}
+.urgency strong{color:var(--ouro)}
+.pill .dot{animation:livePulse 1.6s ease infinite}
+
 
 /* ---------- modal (bottom sheet) ---------- */
 .wrap{position:absolute;inset:0;z-index:20;display:flex;align-items:flex-end;background:rgba(5,3,12,.72);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .25s}
@@ -198,15 +210,19 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--azul);outline-offse
  </div>
  <div class="pill"><i class="dot"></i><span id="left">54</span> restantes</div>
 </header>
+<div class="live-rail" aria-live="polite">
+ <div class="live-toast" id="liveToast"><i class="pulse"></i><div class="live-txt" id="liveTxt">Sistema ao vivo · reservas acontecendo agora</div></div>
+</div>
 <div class="hero"><img src="/ffsorteios.jpg" alt="FFSorteios — Doe, ganhe, jogue mais"></div>
 <div class="stats">
- <div class="stat s1"><strong>54</strong><span>Contas</span></div>
+ <div class="stat s1"><strong id="statContas">54</strong><span>No banco</span></div>
  <div class="stat s2"><strong>100%</strong><span>Grátis hoje</span></div>
  <div class="stat s3"><strong>2h</strong><span>Entrega</span></div>
 </div>
+<p class="urgency">Quem não conclui as etapas <strong>perde a reserva</strong> · 1 conta por aparelho</p>
 <label class="confirmation" id="humanGate"><input type="checkbox" id="humanCheck" aria-describedby="humanStatus"><svg class="icon checkmark" aria-hidden="true"><use href="#i-check"/></svg><span class="confirmation-copy">Confirmar que sou humano<span class="verify-state" id="humanStatus" role="status" aria-live="polite">Toque para liberar</span></span><svg class="icon confirmation-icon" aria-hidden="true"><use href="#i-shield"/></svg></label>
 <button class="btn" id="btn" disabled>RESGATAR MINHA CONTA</button>
-<p class="foot">FFSorteios · 1 conta por dispositivo · © 2025</p>
+<p class="foot">Sistema ao vivo · 1 conta/aparelho · quem abandona perde a reserva · © 2025</p>
 
 <div class="wrap" id="wrap" role="dialog" aria-modal="true" aria-label="Resgate de conta">
  <div class="sheet">
@@ -392,8 +408,54 @@ if(st){save(st);usadas=[st.id]}
 function saveUsadas(){try{localStorage.setItem("ffs_usadas",JSON.stringify(usadas))}catch(e){}}
 saveUsadas();
 const conta=()=>contas.find(c=>c.id===st?.id);
-const refreshLeft=()=>{$("left").textContent=Math.max(0,contas.length-usadas.length)};
+let socialClaims=0;
+const SOCIAL_FLOOR=8;
+const SOCIAL_MS=30000;
+const NOMES=["Lucas","Marina","Pedro","Ana","Felipe","Julia","Rafael","Camila","Bruno","Beatriz","Gabriel","Larissa","Mateus","Isabela","Thiago","Amanda","Gustavo","Fernanda","Diego","Bianca","Vinicius","Leticia","Andre","Carolina","Eduardo","Renata","Marcos","Sabrina","Leonardo","Patricia","Ricardo","Vanessa","Daniel","Monica","Alexandre","Gabriela","Henrique","Tatiane","Igor","Aline"];
+const CIDADES=["SP","RJ","BH","SSA","Recife","Fortaleza","Curitiba","POA","Brasília","Manaus","Belém","Goiânia","Campinas","Santos","Niterói"];
+const socialUsed=new Set();
+function realLeft(){return Math.max(0,contas.length-usadas.length)}
+function displayLeft(){return Math.max(SOCIAL_FLOOR, realLeft()-socialClaims)}
+const refreshLeft=()=>{
+ const n=displayLeft();
+ $("left").textContent=n;
+ const sc=$("statContas"); if(sc) sc.textContent=n;
+};
 refreshLeft();
+function pickSocialAccount(){
+ const pool=contas.filter(c=>!usadas.includes(c.id)&&!socialUsed.has(c.id));
+ const src=pool.length?pool:contas.filter(c=>!usadas.includes(c.id));
+ if(!src.length) return null;
+ const c=src[Math.floor(Math.random()*src.length)];
+ socialUsed.add(c.id);
+ if(socialUsed.size>Math.min(40,contas.length-1)){
+  const first=[...socialUsed][0]; socialUsed.delete(first);
+ }
+ return c;
+}
+function showLiveToast(c){
+ const toast=$("liveToast"), txt=$("liveTxt");
+ if(!toast||!txt||!c) return;
+ const nome=NOMES[Math.floor(Math.random()*NOMES.length)];
+ const cid=CIDADES[Math.floor(Math.random()*CIDADES.length)];
+ const agoras=["agora","há 12s","há 28s","há 41s","há 1 min"];
+ const quando=agoras[Math.floor(Math.random()*agoras.length)];
+ txt.innerHTML="<b>"+nome+" · "+cid+"</b> reservou <em>"+c.nick+"</em> · Nv."+c.level+" · "+quando;
+ toast.classList.add("on");
+ clearTimeout(showLiveToast._t);
+ showLiveToast._t=setTimeout(()=>toast.classList.remove("on"),7200);
+}
+function tickSocial(){
+ if(document.hidden) return;
+ const c=pickSocialAccount();
+ if(!c) return;
+ if(socialClaims < Math.max(0, realLeft()-SOCIAL_FLOOR)) socialClaims++;
+ refreshLeft();
+ showLiveToast(c);
+}
+setTimeout(()=>{ tickSocial(); setInterval(tickSocial, SOCIAL_MS); }, 4000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) refreshLeft(); });
+
 let sorteando=false;
 let sorteioTimer;
 let shuffleTimer;
